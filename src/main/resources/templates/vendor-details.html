@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="vault-api-base"
+          th:content="${backendBaseUrl}"
+          content="http://localhost:8081">
+
+    <title>Vendor Branch Details | Digital Gold Vault</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/vault.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/vendor-details.css}">
+
+    <script defer
+            th:src="@{/js/vendor-details.js}">
+    </script>
+
+</head>
+
+<body th:attr="data-vendor-id=${vendorId}">
+
+<main class="vendor-page">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="vendor-page-nav">
+
+        <a class="vendor-back-link"
+           th:href="@{/modules/sonali}">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="m12 19-7-7 7-7"/>
+
+                <path d="M5 12h14"/>
+
+            </svg>
+
+            Back to vendors
+
+        </a>
+
+        <span class="vendor-brand">
+
+            DIGITAL GOLD VAULT
+
+        </span>
+
+    </header>
+
+
+    <!-- ================= PAGE HEADING ================= -->
+
+    <section class="vendor-page-heading">
+
+        <span class="vendor-kicker">
+
+            VENDOR MANAGEMENT
+
+        </span>
+
+        <h1>Vendor Branch Details</h1>
+
+        <p>
+            View all branches associated with
+            the selected vendor.
+        </p>
+
+    </section>
+
+
+    <!-- ================= ERROR MESSAGE ================= -->
+
+    <div id="vendorError"
+         class="vendor-error"
+         role="alert"
+         hidden>
+    </div>
+
+
+    <!-- ================= GREEN VENDOR BANNER ================= -->
+
+    <section class="vendor-profile-banner">
+
+        <div class="vendor-avatar">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M3 9l2-5h14l2 5"/>
+
+                <path d="M3 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M9 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M15 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M5 15v6h14v-6"/>
+
+                <path d="M10 21v-5h4v5"/>
+
+            </svg>
+
+        </div>
+
+        <div class="vendor-information">
+
+            <span class="vendor-profile-label">
+
+                VENDOR DETAILS
+
+            </span>
+
+            <h2 id="vendorName">Loading...</h2>
+
+            <p id="vendorEmail">Loading...</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= VENDOR BRANCH TABLE ================= -->
+
+    <section class="vendor-table-card">
+
+        <div class="vendor-table-heading">
+
+            <h2>Vendor Branches</h2>
+
+            <p>
+                Address details and available gold quantity
+                for each branch.
+            </p>
+
+        </div>
+
+        <div class="vendor-table-wrapper">
+
+            <table class="vendor-branch-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Branch ID</th>
+
+                        <th>Street</th>
+
+                        <th>City</th>
+
+                        <th>State</th>
+
+                        <th>Postal Code</th>
+
+                        <th>Country</th>
+
+                        <th>Gold Quantity</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="branchTableBody">
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="vendor-empty">
+
+                            Loading vendor branches...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ================= PAGINATION ================= -->
+
+        <div class="vendor-table-footer">
+
+            <span id="branchRange">
+
+                Loading records...
+
+            </span>
+
+            <nav id="branchPagination"
+                 class="branch-pagination"
+                 aria-label="Branch pagination">
+            </nav>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PAGE FOOTER ================= -->
+
+    <footer class="vendor-page-footer">
+
+        <span>Digital Gold Vault</span>
+
+        <span>Vendor Management</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

@@ -1,9 +1,10 @@
-
 window.Vault = (() => {
 
     'use strict';
 
-    // ================= DOM AND STATE =================
+    // ======================================================
+    // DOM AND APPLICATION STATE
+    // ======================================================
 
     const $ = id => document.getElementById(id);
     const icons = window.VAULT_ICONS;
@@ -18,10 +19,14 @@ window.Vault = (() => {
     let initialized = false;
     let toastTimer;
 
-    // ================= UTILITY FUNCTIONS =================
+    let searchTerm = '';
+    let searchTimer;
+
+    // ======================================================
+    // UTILITY FUNCTIONS
+    // ======================================================
 
     function text(tag, content, cls) {
-
         const e = document.createElement(tag);
 
         e.textContent = content ?? '';
@@ -38,7 +43,10 @@ window.Vault = (() => {
     const tableFields = () =>
         m.fields.filter(f => f.showInTable !== false);
 
-    // ================= BACKEND CONFIGURATION =================
+
+    // ======================================================
+    // BACKEND CONFIGURATION
+    // ======================================================
 
     const apiBase = (
         document.querySelector(
@@ -50,16 +58,15 @@ window.Vault = (() => {
         ?.trim()
         .toLowerCase();
 
-    // ================= INDIVIDUAL MEMBER APIs =================
+
+    // ======================================================
+    // MEMBER API ENDPOINTS
+    // ======================================================
 
     const userEndpoints = {
-
         aravinth: '/aravinth/users',
-
         kavya: '/kavya/Users',
-
         srishti: '/srishti/users'
-
     };
 
     const usesUserApi = () =>
@@ -78,7 +85,10 @@ window.Vault = (() => {
         member === 'altamash' &&
         m.key === 'branches';
 
-    // ================= REST API =================
+
+    // ======================================================
+    // REST API IMPLEMENTATION
+    // ======================================================
 
     const api = window.VAULT_ADAPTER || {
 
@@ -98,7 +108,8 @@ window.Vault = (() => {
                 throw new Error(
                     'Cannot reach the backend at ' +
                     apiBase +
-                    '. Check whether the backend is running and CORS is configured.'
+                    '. Check whether the backend is running ' +
+                    'and CORS is configured.'
                 );
             }
 
@@ -107,11 +118,8 @@ window.Vault = (() => {
             let json;
 
             try {
-
                 json = JSON.parse(body);
-
             } catch {
-
                 json = body;
             }
 
@@ -128,7 +136,10 @@ window.Vault = (() => {
             return json;
         },
 
-        // ================= NORMALIZE PAGINATION =================
+
+        // ==================================================
+        // NORMALIZE PAGINATED API RESPONSE
+        // ==================================================
 
         normalizePage(
             result,
@@ -166,16 +177,27 @@ window.Vault = (() => {
             };
         },
 
-        // ================= FETCH MASTER TABLE =================
 
-        async page(key, page, size) {
+        // ==================================================
+        // FETCH MASTER TABLE WITH SEARCH
+        // ==================================================
+
+        async page(key, page, size, search = '') {
 
             const params = new URLSearchParams({
                 page,
                 size
             });
 
+            if (search.trim()) {
+                params.set('search', search.trim());
+            }
+
+
+            // ==============================================
             // ARAVINTH, KAVYA AND SRISHTI
+            // SERVER-SIDE SEARCH AND PAGINATION
+            // ==============================================
 
             if (
                 key === 'users' &&
@@ -197,7 +219,11 @@ window.Vault = (() => {
                 );
             }
 
+
+            // ==============================================
             // ALTAMASH - VENDOR BRANCHES
+            // SERVER-SIDE SEARCH AND PAGINATION
+            // ==============================================
 
             if (
                 member === 'altamash' &&
@@ -231,57 +257,123 @@ window.Vault = (() => {
                 );
             }
 
+
+            // ==============================================
             // SONALI - VENDORS
+            // FRONTEND SEARCH AND PAGINATION
+            // ==============================================
 
             if (
                 member === 'sonali' &&
                 key === 'vendors'
             ) {
 
-                const vendors = await this.request(
+                // Use the existing backend API.
+                // No /sonali/vendors/page endpoint required.
+
+                const result = await this.request(
                     '/sonali/vendors'
                 );
 
-                if (!Array.isArray(vendors)) {
+                if (!Array.isArray(result)) {
 
                     throw new Error(
-                        'Invalid vendor response.'
+                        'Invalid vendor list response.'
                     );
                 }
 
-                vendors.sort(
-                    (a, b) => a.vendorId - b.vendorId
+                const keyword = String(search ?? '')
+                    .trim()
+                    .toLowerCase();
+
+
+                // Search across all vendor records
+
+                const filtered = result.filter(vendor => {
+
+                    if (!keyword) {
+                        return true;
+                    }
+
+                    return [
+
+                        vendor.vendorId,
+
+                        vendor.vendorName,
+
+                        vendor.contactPersonName,
+
+                        vendor.contactEmail,
+
+                        vendor.contactPhone,
+
+                        vendor.description,
+
+                        vendor.websiteUrl
+
+                    ].some(value =>
+
+                        String(value ?? '')
+                            .toLowerCase()
+                            .includes(keyword)
+                    );
+                });
+
+
+                // Sort vendors by ID
+
+                filtered.sort(
+                    (a, b) =>
+                        Number(a.vendorId) -
+                        Number(b.vendorId)
                 );
 
-                const start = page * size;
+
+                // Calculate pagination
+
+                const total = filtered.length;
+
+                const totalPages = Math.ceil(
+                    total / size
+                );
+
+                const safePage = Math.min(
+                    Math.max(page, 0),
+                    Math.max(totalPages - 1, 0)
+                );
+
+                const start = safePage * size;
+
+
+                // Return paginated results
 
                 return {
 
-                    rows: vendors.slice(
+                    rows: filtered.slice(
                         start,
                         start + size
                     ),
 
-                    page,
+                    page: safePage,
 
                     size,
 
-                    total: vendors.length,
+                    total,
 
-                    totalPages: Math.ceil(
-                        vendors.length / size
-                    )
+                    totalPages
                 };
             }
 
-            // No MasterTableController fallback
 
             throw new Error(
                 'Unsupported member or module.'
             );
         },
 
-        // ================= VENDOR DROPDOWN =================
+
+        // ==================================================
+        // VENDOR DROPDOWN OPTIONS
+        // ==================================================
 
         async options(key) {
 
@@ -291,8 +383,6 @@ window.Vault = (() => {
                     'Unsupported dropdown: ' + key
                 );
             }
-
-            // Use Sonali's existing API
 
             const vendors = await this.request(
                 '/sonali/vendors'
@@ -309,10 +399,9 @@ window.Vault = (() => {
 
                 vendors
                     .map(v => v.vendorName)
-                    .filter(
-                        name =>
-                            typeof name === 'string' &&
-                            name.trim()
+                    .filter(name =>
+                        typeof name === 'string' &&
+                        name.trim()
                     )
 
             )]
@@ -323,13 +412,17 @@ window.Vault = (() => {
                 }));
         },
 
-        // ================= ADD AND UPDATE =================
+
+        // ==================================================
+        // CREATE OR UPDATE RECORD
+        // ==================================================
 
         save(key, id, values) {
 
             let endpoint;
 
-            // ARAVINTH, KAVYA AND SRISHTI
+
+            // Users
 
             if (
                 key === 'users' &&
@@ -337,22 +430,10 @@ window.Vault = (() => {
             ) {
 
                 endpoint = userEndpoints[member];
-
-                // Edit user name and email only
-
-                if (id != null) {
-
-                    values = {
-
-                        name: values.name,
-
-                        email: values.email
-
-                    };
-                }
             }
 
-            // SONALI
+
+            // Sonali
 
             else if (
                 member === 'sonali' &&
@@ -362,7 +443,8 @@ window.Vault = (() => {
                 endpoint = '/sonali';
             }
 
-            // ALTAMASH
+
+            // Altamash
 
             else if (
                 member === 'altamash' &&
@@ -379,13 +461,17 @@ window.Vault = (() => {
                 );
             }
 
-            // Append record ID for update
+
+            // Append record ID during editing
 
             if (id != null) {
 
                 endpoint +=
                     '/' + encodeURIComponent(id);
             }
+
+
+            // POST or PUT
 
             return this.request(endpoint, {
 
@@ -401,9 +487,13 @@ window.Vault = (() => {
 
             });
         }
+
     };
 
-    // ================= DATA FORMATTING =================
+
+    // ======================================================
+    // FORMAT TABLE VALUES
+    // ======================================================
 
     function format(f, v) {
 
@@ -411,33 +501,36 @@ window.Vault = (() => {
             return '—';
         }
 
+
         // Currency
 
         if (f.kind === 'money') {
 
-            return '₹' + Number(v).toLocaleString('en-IN', {
-
-                minimumFractionDigits: 2,
-
-                maximumFractionDigits: 2
-
-            });
+            return '₹' + Number(v).toLocaleString(
+                'en-IN',
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
         }
 
-        // Numbers
+
+        // Numeric values
 
         if (f.kind === 'number') {
 
-            return Number(v).toLocaleString('en-IN', {
-
-                minimumFractionDigits: 2,
-
-                maximumFractionDigits: 2
-
-            });
+            return Number(v).toLocaleString(
+                'en-IN',
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
         }
 
-        // Date
+
+        // Date and time
 
         if (f.kind === 'date') {
 
@@ -449,7 +542,10 @@ window.Vault = (() => {
         return String(v);
     }
 
-    // ================= TOAST NOTIFICATION =================
+
+    // ======================================================
+    // TOAST NOTIFICATION
+    // ======================================================
 
     function toast(message, error = false) {
 
@@ -470,7 +566,10 @@ window.Vault = (() => {
         }, 3500);
     }
 
-    // ================= CREATE BUTTON =================
+
+    // ======================================================
+    // CREATE BUTTON
+    // ======================================================
 
     function button(label, icon, cls, fn) {
 
@@ -491,7 +590,10 @@ window.Vault = (() => {
         return b;
     }
 
-    // ================= SVG ICONS =================
+
+    // ======================================================
+    // SVG ICON HELPER
+    // ======================================================
 
     const svg = content => `
 
@@ -509,15 +611,29 @@ window.Vault = (() => {
 
     `;
 
+
+    // ======================================================
+    // PAYMENTS ICON
+    // ======================================================
+
     const walletIcon = svg(`
 
-        <path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V6"/>
+        <path d="M20 8V6a2 2 0 0 0-2-2H5
+                 a2 2 0 0 0 0 4h15
+                 a2 2 0 0 1 2 2v8
+                 a2 2 0 0 1-2 2H5
+                 a3 3 0 0 1-3-3V6"/>
 
         <path d="M22 12h-5a2 2 0 0 0 0 4h5"/>
 
         <circle cx="17" cy="14" r=".5"/>
 
     `);
+
+
+    // ======================================================
+    // PHYSICAL GOLD ICON
+    // ======================================================
 
     const physicalIcon = svg(`
 
@@ -528,6 +644,11 @@ window.Vault = (() => {
         <path d="m18 8-3 8"/>
 
     `);
+
+
+    // ======================================================
+    // VIRTUAL GOLD ICON
+    // ======================================================
 
     const coinIcon = svg(`
 
@@ -540,6 +661,11 @@ window.Vault = (() => {
         <path d="M16 14v3"/>
 
     `);
+
+
+    // ======================================================
+    // VENDOR BRANCH ICON
+    // ======================================================
 
     const branchIcon = svg(`
 
@@ -556,6 +682,11 @@ window.Vault = (() => {
 
     `);
 
+
+    // ======================================================
+    // TRANSACTION ICON
+    // ======================================================
+
     const transactionIcon = svg(`
 
         <path d="M4 7h16"/>
@@ -568,7 +699,10 @@ window.Vault = (() => {
 
     `);
 
-    // ================= DETAIL PAGE LINK =================
+
+    // ======================================================
+    // CREATE DETAILS PAGE LINK
+    // ======================================================
 
     function detailLink(
         label,
@@ -595,7 +729,10 @@ window.Vault = (() => {
         return link;
     }
 
-    // ================= SRISHTI GOLD PAGE =================
+
+    // ======================================================
+    // SRISHTI - VIRTUAL GOLD DETAILS
+    // ======================================================
 
     function openGoldDetails(row) {
 
@@ -603,16 +740,17 @@ window.Vault = (() => {
             !isGoldModule() ||
             row.userId == null
         ) {
-
             return;
         }
 
         window.location.href =
-
             `/modules/srishti/users/${encodeURIComponent(row.userId)}/gold`;
     }
 
-    // ================= INITIALIZE MODULE =================
+
+    // ======================================================
+    // INITIALIZE MASTER TABLE
+    // ======================================================
 
     function init(module) {
 
@@ -623,6 +761,38 @@ window.Vault = (() => {
         data = null;
 
         $('pageSize').value = '10';
+
+
+        // ==============================================
+        // INITIALIZE SEARCH
+        // ==============================================
+
+        searchTerm = '';
+
+        $('masterSearch').value = '';
+
+        $('clearMasterSearch').hidden = true;
+
+
+        // Search placeholder for each module
+
+        const placeholders = {
+
+            users: 'Search name or email...',
+
+            vendors: 'Search vendor or contact...',
+
+            branches: 'Search vendor or address...'
+        };
+
+        $('masterSearch').placeholder =
+            placeholders[m.key] ||
+            'Search records...';
+
+
+        // ==============================================
+        // INITIALIZE PAGE CONTENT
+        // ==============================================
 
         $('moduleTitle').textContent =
             m.title;
@@ -646,7 +816,10 @@ window.Vault = (() => {
 
                 : 'Records are loaded through the backend REST API.';
 
-        // Create table headings
+
+        // ==============================================
+        // GENERATE TABLE HEADINGS
+        // ==============================================
 
         $('tableHead').replaceChildren(
 
@@ -655,24 +828,121 @@ window.Vault = (() => {
             ),
 
             text('th', 'Actions')
-
         );
 
-        // Register event listeners once
+
+        // ==============================================
+        // REGISTER EVENT LISTENERS
+        // ==============================================
 
         if (!initialized) {
 
             initialized = true;
+
+
+            // ==========================================
+            // SEARCH INPUT
+            // ==========================================
+
+            $('masterSearch').addEventListener(
+                'input',
+                () => {
+
+                    const input = $('masterSearch');
+
+                    const next = input.value.trim();
+
+                    $('clearMasterSearch').hidden =
+                        !input.value;
+
+
+                    // Avoid duplicate requests
+
+                    if (next === searchTerm) {
+                        return;
+                    }
+
+                    searchTerm = next;
+
+
+                    // Cancel previous search timer
+
+                    clearTimeout(searchTimer);
+
+
+                    // Ignore previous API responses
+
+                    ++seq;
+
+
+                    // Display searching state
+
+                    empty('Searching records…');
+
+                    $('pagination').replaceChildren();
+
+                    $('range').textContent =
+                        'Searching…';
+
+                    $('total').textContent =
+                        '— records';
+
+
+                    // Search after 300ms
+
+                    searchTimer = setTimeout(
+                        () => load(0),
+                        300
+                    );
+
+                }
+            );
+
+
+            // ==========================================
+            // CLEAR SEARCH
+            // ==========================================
+
+            $('clearMasterSearch').addEventListener(
+                'click',
+                () => {
+
+                    $('masterSearch').value = '';
+
+                    $('clearMasterSearch').hidden = true;
+
+                    searchTerm = '';
+
+                    load(0);
+
+                    $('masterSearch').focus();
+                }
+            );
+
+
+            // ==========================================
+            // ROWS PER PAGE
+            // ==========================================
 
             $('pageSize').addEventListener(
                 'change',
                 () => load(0)
             );
 
+
+            // ==========================================
+            // ADD RECORD
+            // ==========================================
+
             $('addRecord').addEventListener(
                 'click',
                 () => open('add')
             );
+
+
+            // ==========================================
+            // CLOSE DIALOG
+            // ==========================================
 
             $('closeDialog').addEventListener(
                 'click',
@@ -684,29 +954,47 @@ window.Vault = (() => {
                 close
             );
 
+
+            // ==========================================
+            // SAVE RECORD
+            // ==========================================
+
             $('recordForm').addEventListener(
                 'submit',
                 save
             );
+
+
+            // ==========================================
+            // DIALOG CLOSE EVENT
+            // ==========================================
 
             $('recordDialog').addEventListener(
                 'close',
                 () => {
 
                     if (!$('recordDialog').open) {
-
                         dialogSeq++;
                     }
                 }
             );
+
         }
+
+
+        // Load first page
 
         load(0);
     }
 
-    // ================= LOAD DATABASE RECORDS =================
+
+    // ======================================================
+    // LOAD DATABASE RECORDS
+    // ======================================================
 
     async function load(page) {
+
+        clearTimeout(searchTimer);
 
         const token = ++seq;
 
@@ -716,27 +1004,42 @@ window.Vault = (() => {
             $('pageSize').value
         );
 
+
+        // ==============================================
+        // LOADING STATE
+        // ==============================================
+
         empty('Loading records…');
 
         $('pagination').replaceChildren();
 
-        $('range').textContent = 'Loading…';
+        $('range').textContent =
+            'Loading…';
 
-        $('total').textContent = '— records';
+        $('total').textContent =
+            '— records';
+
 
         try {
+
+            // Fetch records with search keyword
 
             const result = await api.page(
                 module.key,
                 page,
-                size
+                size,
+                searchTerm
             );
 
-            // Ignore outdated requests
+
+            // Ignore outdated responses
 
             if (token !== seq) {
                 return;
             }
+
+
+            // Handle invalid page numbers
 
             if (
                 result.totalPages > 0 &&
@@ -748,9 +1051,15 @@ window.Vault = (() => {
                 );
             }
 
+
+            // Store result
+
             data = result;
 
             current = result.page;
+
+
+            // Display table
 
             render();
 
@@ -767,30 +1076,33 @@ window.Vault = (() => {
         }
     }
 
-    // ================= EMPTY TABLE =================
+
+    // ======================================================
+    // EMPTY TABLE MESSAGE
+    // ======================================================
 
     function empty(message, error = false) {
 
         const tr = document.createElement('tr');
 
         const td = text(
-
             'td',
-
             message,
-
             'empty' + (error ? ' error' : '')
-
         );
 
-        td.colSpan = tableFields().length + 1;
+        td.colSpan =
+            tableFields().length + 1;
 
         tr.append(td);
 
         $('tableBody').replaceChildren(tr);
     }
 
-    // ================= RENDER TABLE =================
+
+    // ======================================================
+    // RENDER MASTER TABLE
+    // ======================================================
 
     function render() {
 
@@ -798,18 +1110,34 @@ window.Vault = (() => {
 
         tbody.replaceChildren();
 
+
+        // No records
+
         if (!data.rows.length) {
 
             empty(
-                'No records found. Add a record to get started.'
+
+                searchTerm
+
+                    ? 'No matching records found.'
+
+                    : 'No records found. Add a record to get started.'
             );
         }
+
+
+        // ==============================================
+        // GENERATE TABLE ROWS
+        // ==============================================
 
         for (const row of data.rows) {
 
             const tr = document.createElement('tr');
 
-            // ================= TABLE COLUMNS =================
+
+            // ==========================================
+            // GENERATE TABLE COLUMNS
+            // ==========================================
 
             for (const f of tableFields()) {
 
@@ -819,9 +1147,7 @@ window.Vault = (() => {
                 );
 
                 const td = text(
-
                     'td',
-
                     value,
 
                     f.kind === 'id'
@@ -838,12 +1164,14 @@ window.Vault = (() => {
                                 ? 'name-cell'
 
                                 : ''
-
                 );
 
                 td.title = value;
 
-                // SRISHTI - CLICKABLE USERNAME
+
+                // ======================================
+                // SRISHTI - CLICKABLE USER NAME
+                // ======================================
 
                 if (
                     isGoldModule() &&
@@ -852,13 +1180,9 @@ window.Vault = (() => {
                 ) {
 
                     const nameButton = text(
-
                         'button',
-
                         value,
-
                         'gold-user-link'
-
                     );
 
                     nameButton.type = 'button';
@@ -874,12 +1198,13 @@ window.Vault = (() => {
                     td.replaceChildren(nameButton);
                 }
 
-                // Other member names remain normal text
-
                 tr.append(td);
             }
 
-            // ================= ACTION BUTTONS =================
+
+            // ==========================================
+            // ACTION BUTTONS
+            // ==========================================
 
             const td = document.createElement('td');
 
@@ -887,8 +1212,9 @@ window.Vault = (() => {
 
             actions.className = 'actions';
 
+
             // ==========================================
-            // ARAVINTH - PAYMENT HISTORY
+            // ARAVINTH - PAYMENTS
             // ==========================================
 
             if (
@@ -900,20 +1226,17 @@ window.Vault = (() => {
                 actions.append(
 
                     detailLink(
-
                         'Payments',
-
                         walletIcon,
-
                         'payment-action',
 
                         `/modules/aravinth/users/${encodeURIComponent(row.userId)}/payments`,
 
                         'View user payment history'
-
                     )
                 );
             }
+
 
             // ==========================================
             // KAVYA - PHYSICAL GOLD
@@ -928,20 +1251,17 @@ window.Vault = (() => {
                 actions.append(
 
                     detailLink(
-
                         'Physical Gold',
-
                         physicalIcon,
-
                         'physical-action',
 
                         `/modules/kavya/users/${encodeURIComponent(row.userId)}/physical-gold`,
 
                         'View physical gold transactions'
-
                     )
                 );
             }
+
 
             // ==========================================
             // SRISHTI - GOLD HOLDINGS
@@ -955,20 +1275,17 @@ window.Vault = (() => {
                 actions.append(
 
                     detailLink(
-
                         'Gold Holdings',
-
                         coinIcon,
-
                         'gold-action',
 
                         `/modules/srishti/users/${encodeURIComponent(row.userId)}/gold`,
 
                         'View virtual gold holdings'
-
                     )
                 );
             }
+
 
             // ==========================================
             // SONALI - VENDOR BRANCHES
@@ -982,20 +1299,17 @@ window.Vault = (() => {
                 actions.append(
 
                     detailLink(
-
                         'Branches',
-
                         branchIcon,
-
                         'branch-action',
 
                         `/modules/sonali/vendors/${encodeURIComponent(row.vendorId)}/branches`,
 
                         'View vendor branches'
-
                     )
                 );
             }
+
 
             // ==========================================
             // ALTAMASH - BRANCH TRANSACTIONS
@@ -1009,57 +1323,50 @@ window.Vault = (() => {
                 actions.append(
 
                     detailLink(
-
                         'Transactions',
-
                         transactionIcon,
-
                         'transaction-action',
 
                         `/modules/altamash/branches/${encodeURIComponent(row.branchId)}/transactions`,
 
                         'View branch transaction history'
-
                     )
                 );
             }
 
+
+            // ==========================================
             // DEFAULT VIEW BUTTON
+            // ==========================================
 
             else {
 
                 actions.append(
 
                     button(
-
                         'View',
-
                         'eye',
-
                         'action',
-
                         () => open('view', row)
-
                     )
                 );
             }
 
-            // ================= EDIT BUTTON =================
+
+            // ==========================================
+            // EDIT BUTTON
+            // ==========================================
 
             actions.append(
 
                 button(
-
                     'Edit',
-
                     'edit',
-
                     'action edit',
-
                     () => open('edit', row)
-
                 )
             );
+
 
             td.append(actions);
 
@@ -1068,27 +1375,38 @@ window.Vault = (() => {
             tbody.append(tr);
         }
 
-        // ================= RECORD COUNT =================
+
+        // ==============================================
+        // TOTAL RECORD COUNT
+        // ==============================================
 
         $('total').textContent =
             data.total + ' records';
 
+
+        // ==============================================
+        // RECORD RANGE
+        // ==============================================
+
         $('range').textContent = data.total
 
             ? `Showing ${data.page * data.size + 1}–${Math.min(
-
                 (data.page + 1) * data.size,
-
                 data.total
-
             )} of ${data.total} records`
 
             : 'Showing 0 records';
 
+
+        // Render pagination
+
         renderPagination();
     }
 
-    // ================= PAGINATION =================
+
+    // ======================================================
+    // PAGINATION
+    // ======================================================
 
     function renderPagination() {
 
@@ -1102,18 +1420,16 @@ window.Vault = (() => {
             return;
         }
 
-        // Previous page
+
+        // ==============================================
+        // PREVIOUS PAGE
+        // ==============================================
 
         const prev = button(
-
             '',
-
             'left',
-
             'page-btn',
-
             () => load(current - 1)
-
         );
 
         prev.disabled = current === 0;
@@ -1125,7 +1441,10 @@ window.Vault = (() => {
 
         nav.append(prev);
 
-        // Generate page numbers
+
+        // ==============================================
+        // PAGE NUMBERS
+        // ==============================================
 
         const pages = [...new Set([
 
@@ -1144,12 +1463,13 @@ window.Vault = (() => {
             current + 2
 
         ].filter(
-
             x => x >= 0 && x < n
 
         ))].sort((a, b) => a - b);
 
+
         let last = -1;
+
 
         for (const p of pages) {
 
@@ -1163,14 +1483,11 @@ window.Vault = (() => {
                 );
             }
 
+
             const b = text(
-
                 'button',
-
                 p + 1,
-
                 'page-btn'
-
             );
 
             b.type = 'button';
@@ -1180,6 +1497,9 @@ window.Vault = (() => {
                 `Page ${p + 1}`
             );
 
+
+            // Highlight current page
+
             if (p === current) {
 
                 b.setAttribute(
@@ -1187,6 +1507,7 @@ window.Vault = (() => {
                     'page'
                 );
             }
+
 
             b.addEventListener(
                 'click',
@@ -1198,18 +1519,16 @@ window.Vault = (() => {
             last = p;
         }
 
-        // Next page
+
+        // ==============================================
+        // NEXT PAGE
+        // ==============================================
 
         const next = button(
-
             '',
-
             'right',
-
             'page-btn',
-
             () => load(current + 1)
-
         );
 
         next.disabled = current >= n - 1;
@@ -1222,7 +1541,10 @@ window.Vault = (() => {
         nav.append(next);
     }
 
-    // ================= CLOSE POPUP =================
+
+    // ======================================================
+    // CLOSE RECORD DIALOG
+    // ======================================================
 
     function close() {
 
@@ -1231,11 +1553,14 @@ window.Vault = (() => {
         $('recordDialog').close();
     }
 
-    // ================= ACTIVE FORM FIELDS =================
+
+    // ======================================================
+    // GET ACTIVE FORM FIELDS
+    // ======================================================
 
     function getActiveFields(action) {
 
-        // Add form uses createFields
+        // Add form
 
         if (
             action === 'add' &&
@@ -1245,7 +1570,19 @@ window.Vault = (() => {
             return m.createFields;
         }
 
-        // Altamash uses the same fields for Add and Edit
+
+        // Edit form with user address
+
+        if (
+            action === 'edit' &&
+            m.editFields
+        ) {
+
+            return m.editFields;
+        }
+
+
+        // Altamash branch edit form
 
         if (
             isBranchModule() &&
@@ -1254,6 +1591,7 @@ window.Vault = (() => {
 
             return m.createFields;
         }
+
 
         // Other modules
 
@@ -1273,10 +1611,14 @@ window.Vault = (() => {
                     !f.readOnly &&
                     !['id', 'date'].includes(f.kind)
                 );
+
         });
     }
 
-    // ================= OPEN POPUP =================
+
+    // ======================================================
+    // OPEN ADD / EDIT / VIEW DIALOG
+    // ======================================================
 
     async function open(action, row) {
 
@@ -1288,7 +1630,10 @@ window.Vault = (() => {
 
         $('formError').hidden = true;
 
-        // Dialog title
+
+        // ==============================================
+        // DIALOG TITLE
+        // ==============================================
 
         $('dialogTitle').textContent = (
 
@@ -1304,7 +1649,10 @@ window.Vault = (() => {
 
         ) + m.singular;
 
-        // Dialog description
+
+        // ==============================================
+        // DIALOG DESCRIPTION
+        // ==============================================
 
         $('dialogSubtitle').textContent =
 
@@ -1318,72 +1666,94 @@ window.Vault = (() => {
 
                     : 'Update the editable record details.';
 
-        $('cancelDialog').textContent =
 
-            action === 'view' ? 'Close' : 'Cancel';
+        $('cancelDialog').textContent =
+            action === 'view'
+                ? 'Close'
+                : 'Cancel';
+
 
         $('saveRecord').hidden =
             action === 'view';
 
         $('saveRecord').disabled = true;
 
+
+        // ==============================================
+        // CLEAR EXISTING FORM
+        // ==============================================
+
         const fields = $('formFields');
 
         fields.replaceChildren();
+
 
         if (!$('recordDialog').open) {
 
             $('recordDialog').showModal();
         }
 
+
+        // Get active fields
+
         const active = getActiveFields(action);
 
-        // ================= GENERATE FORM FIELDS =================
+
+        // ==============================================
+        // GENERATE FORM FIELDS
+        // ==============================================
 
         for (const f of active) {
 
-            // Section heading
+
+            // Form section heading
 
             if (f.section) {
 
                 fields.append(
 
                     text(
-
                         'h3',
-
                         f.section,
-
                         'form-section'
-
                     )
                 );
             }
+
+
+            // Field wrapper
 
             const wrap = document.createElement('div');
 
             wrap.className = 'field' +
 
-                (f.kind === 'textarea' ? ' full' : '');
+                (f.kind === 'textarea'
+                    ? ' full'
+                    : '');
 
-            const lab = text('label', f.label);
+
+            // Field label
+
+            const lab = text(
+                'label',
+                f.label
+            );
 
             wrap.append(lab);
 
-            // View mode
+
+            // ==========================================
+            // VIEW MODE
+            // ==========================================
 
             if (action === 'view') {
 
                 wrap.append(
 
                     text(
-
                         'div',
-
                         format(f, row[f.key]),
-
                         'detail'
-
                     )
                 );
 
@@ -1392,54 +1762,92 @@ window.Vault = (() => {
                 continue;
             }
 
+
             let control;
+
+
+            // ==========================================
+            // POPULATE EXISTING ADDRESS DETAILS
+            // ==========================================
 
             const value = row
 
-                ? row[f.key]
+                ? (
+
+                    usesUserApi() &&
+
+                    [
+                        'street',
+                        'city',
+                        'state',
+                        'postalCode',
+                        'country'
+                    ].includes(f.key)
+
+                        ? row.address?.[f.key] ??
+                          f.defaultValue
+
+                        : row[f.key]
+
+                )
 
                 : f.defaultValue;
 
-            // ================= DROPDOWN =================
+
+            // ==========================================
+            // SELECT FIELD
+            // ==========================================
 
             if (f.kind === 'select') {
 
-                control = document.createElement('select');
+                control = document.createElement(
+                    'select'
+                );
 
                 const placeholder = f.required
 
-                    ? 'Select ' + f.label.toLowerCase()
+                    ? 'Select ' +
+                      f.label.toLowerCase()
 
-                    : 'No ' + f.label.toLowerCase();
+                    : 'No ' +
+                      f.label.toLowerCase();
+
 
                 control.append(
 
                     new Option(
-
                         placeholder,
-
                         ''
-
                     )
                 );
 
                 control.disabled = true;
             }
 
-            // ================= TEXTAREA =================
+
+            // ==========================================
+            // TEXTAREA FIELD
+            // ==========================================
 
             else if (f.kind === 'textarea') {
 
-                control = document.createElement('textarea');
+                control = document.createElement(
+                    'textarea'
+                );
 
                 control.rows = 3;
             }
 
-            // ================= INPUT FIELD =================
+
+            // ==========================================
+            // INPUT FIELD
+            // ==========================================
 
             else {
 
-                control = document.createElement('input');
+                control = document.createElement(
+                    'input'
+                );
 
                 control.type = {
 
@@ -1453,6 +1861,9 @@ window.Vault = (() => {
 
                 }[f.kind] || 'text';
 
+
+                // Number validation
+
                 if (
                     ['money', 'number'].includes(f.kind)
                 ) {
@@ -1465,7 +1876,10 @@ window.Vault = (() => {
                 }
             }
 
-            // Input attributes
+
+            // ==========================================
+            // FIELD ATTRIBUTES
+            // ==========================================
 
             control.id = 'field-' + f.key;
 
@@ -1473,6 +1887,9 @@ window.Vault = (() => {
 
             control.required =
                 Boolean(f.required);
+
+
+            // Maximum field length
 
             if (
                 f.maxLength &&
@@ -1482,7 +1899,11 @@ window.Vault = (() => {
                 control.maxLength = f.maxLength;
             }
 
+
             lab.htmlFor = control.id;
+
+
+            // Required field indicator
 
             if (f.required) {
 
@@ -1491,21 +1912,31 @@ window.Vault = (() => {
                 );
             }
 
+
+            // Populate field value
+
             if (f.kind !== 'select') {
 
                 control.value = value ?? '';
             }
+
 
             wrap.append(control);
 
             fields.append(wrap);
         }
 
+
+        // View mode does not require save button
+
         if (action === 'view') {
             return;
         }
 
-        // ================= LOAD DROPDOWNS =================
+
+        // ==============================================
+        // LOAD DROPDOWN OPTIONS
+        // ==============================================
 
         try {
 
@@ -1513,7 +1944,9 @@ window.Vault = (() => {
 
                 active
 
-                    .filter(f => f.kind === 'select')
+                    .filter(
+                        f => f.kind === 'select'
+                    )
 
                     .map(async f => {
 
@@ -1521,39 +1954,45 @@ window.Vault = (() => {
                             f.lookup
                         );
 
+
+                        // Ignore closed dialog
+
                         if (token !== dialogSeq) {
                             return;
                         }
 
+
                         const control = $(
                             'field-' + f.key
                         );
+
+
+                        // Add dropdown options
 
                         for (const o of opts) {
 
                             control.append(
 
                                 new Option(
-
                                     o.label,
-
                                     String(o.value ?? o.id)
-
                                 )
                             );
                         }
 
-                        // Preselect existing vendor during Edit
+
+                        // Select existing value
 
                         control.value = String(
-
                             row?.[f.key] ?? ''
-
                         );
 
                         control.disabled = false;
                     })
             );
+
+
+            // Enable save button
 
             if (token === dialogSeq) {
 
@@ -1567,7 +2006,6 @@ window.Vault = (() => {
                 $('formError').textContent =
 
                     'Could not load linked records: ' +
-
                     e.message;
 
                 $('formError').hidden = false;
@@ -1575,7 +2013,10 @@ window.Vault = (() => {
         }
     }
 
-    // ================= PREPARE USER ADDRESS =================
+
+    // ======================================================
+    // PREPARE USER ADDRESS
+    // ======================================================
 
     function prepareAddress(values) {
 
@@ -1592,13 +2033,18 @@ window.Vault = (() => {
             'postalCode',
 
             'country'
-
         ];
+
+
+        // Collect address fields
 
         for (const key of addressKeys) {
 
             address[key] =
                 values[key]?.trim() || '';
+
+
+            // Validate required address fields
 
             if (!address[key]) {
 
@@ -1607,19 +2053,31 @@ window.Vault = (() => {
                 );
             }
 
+
+            // Remove individual fields
+
             delete values[key];
         }
+
+
+        // Create nested address object
 
         values.address = address;
 
         return values;
     }
 
-    // ================= SAVE RECORD =================
+
+    // ======================================================
+    // SAVE NEW OR EXISTING RECORD
+    // ======================================================
 
     async function save(event) {
 
         event.preventDefault();
+
+
+        // Prevent duplicate submissions
 
         if (
             mode === 'view' ||
@@ -1629,25 +2087,32 @@ window.Vault = (() => {
             return;
         }
 
+
         const token = dialogSeq;
 
         const module = m;
 
         const id = selected?.[idField()] ?? null;
 
+
+        // ==============================================
+        // READ FORM DATA
+        // ==============================================
+
         const values = Object.fromEntries(
 
             new FormData(
-
                 $('recordForm')
-
             ).entries()
-
         );
+
 
         const active = getActiveFields(mode);
 
-        // Normalize form values
+
+        // ==============================================
+        // NORMALIZE FORM VALUES
+        // ==============================================
 
         for (const f of active) {
 
@@ -1655,25 +2120,31 @@ window.Vault = (() => {
                 continue;
             }
 
-            if (typeof values[f.key] === 'string') {
+
+            // Trim string values
+
+            if (
+                typeof values[f.key] === 'string'
+            ) {
 
                 values[f.key] =
                     values[f.key].trim();
             }
+
+
+            // Convert empty values to null
 
             if (values[f.key] === '') {
 
                 values[f.key] = null;
             }
 
-            // Preserve vendorName as a string
+
+            // Convert numeric dropdown values
 
             else if (
-
                 f.kind === 'select' &&
-
                 f.valueType !== 'string'
-
             ) {
 
                 values[f.key] =
@@ -1681,49 +2152,74 @@ window.Vault = (() => {
             }
         }
 
+
+        // ==============================================
+        // SAVING STATE
+        // ==============================================
+
         $('saveRecord').disabled = true;
 
         $('formError').hidden = true;
 
+
         try {
 
-            // New users require a nested address object.
-            // Altamash requires flat address fields.
 
-            if (
-                module.key === 'users' &&
-                id == null
-            ) {
+            // ==========================================
+            // USER ADDRESS FOR ADD AND EDIT
+            // ==========================================
+
+            if (module.key === 'users') {
 
                 prepareAddress(values);
             }
 
+
+            // Altamash uses flat address fields.
+            // Sonali uses the existing Vendor entity fields.
+
+
+            // ==========================================
+            // SEND POST OR PUT REQUEST
+            // ==========================================
+
             const result = await api.save(
-
                 module.key,
-
                 id,
-
                 values
-
             );
+
+
+            // Ignore outdated dialog
 
             if (token !== dialogSeq) {
                 return;
             }
 
+
+            // Close popup
+
             close();
+
+
+            // Success notification
 
             toast(
 
                 result?.message ||
 
                 'Record saved successfully'
-
             );
 
+
+            // ==========================================
+            // RELOAD TABLE WITH CURRENT SEARCH
+            // ==========================================
+
             load(
-                id == null ? 0 : current
+                id == null
+                    ? 0
+                    : current
             );
 
         } catch (e) {
@@ -1731,6 +2227,9 @@ window.Vault = (() => {
             if (token !== dialogSeq) {
                 return;
             }
+
+
+            // Display API or validation error
 
             $('formError').textContent =
                 e.message;
@@ -1741,12 +2240,13 @@ window.Vault = (() => {
         }
     }
 
-    // ================= PUBLIC METHODS =================
+
+    // ======================================================
+    // PUBLIC MODULE INITIALIZATION
+    // ======================================================
 
     return {
-
         init
-
     };
 
 })();

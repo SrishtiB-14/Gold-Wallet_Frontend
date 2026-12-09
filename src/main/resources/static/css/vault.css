@@ -1952,3 +1952,1011 @@ body[data-module="users"] .table-scroll td.empty {
     }
 
 }
+
+/* ==========================================================
+   DIGITAL GOLD VAULT
+   MASTER TABLE ALIGNMENT - ALL FIVE MEMBERS
+   ========================================================== */
+
+
+/* ================= WORKSPACE CONTAINER ================= */
+
+body:is(
+    [data-module="users"],
+    [data-module="branches"],
+    [data-module="vendors"]
+) .workspace.page-wrap {
+    width: 100%;
+    max-width: 1530px;
+
+    margin: 0 auto;
+    padding: 28px 32px 30px;
+}
+
+
+/* ================= TABLE CARD ================= */
+
+.workspace .table-card {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ================= TABLE TOOLBAR AND FOOTER ================= */
+
+.workspace .table-toolbar,
+.workspace .table-footer {
+    min-height: 64px;
+
+    padding: 14px 20px;
+}
+
+.workspace .table-tools {
+    justify-content: flex-start;
+
+    gap: 12px;
+}
+
+
+/* ================= TABLE SCROLL CONTAINER ================= */
+
+.workspace .table-scroll {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* ================= TABLE LAYOUT ================= */
+
+.workspace .table-scroll table {
+    width: 100%;
+
+    margin: 0;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   UNIFORM CELL SPACING
+   ========================================================== */
+
+.workspace .table-scroll th,
+.workspace .table-scroll td,
+body[data-module="users"] .workspace .table-scroll th,
+body[data-module="users"] .workspace .table-scroll td {
+    padding: 12px 20px;
+
+    vertical-align: middle;
+    text-align: left;
+
+    box-sizing: border-box;
+}
+
+
+/* ================= TABLE HEADERS ================= */
+
+.workspace .table-scroll th {
+    height: 45px;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* ================= UNIFORM ROW HEIGHT ================= */
+
+.workspace .table-scroll tbody tr {
+    height: 58px;
+}
+
+
+/* ================= TABLE CELL CONTENT ================= */
+
+.workspace .table-scroll td {
+    max-width: none;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ==========================================================
+   ACTION COLUMN WIDTH
+   ========================================================== */
+
+.workspace {
+    --actions-width: 230px;
+}
+
+
+/* KAVYA AND SRISHTI */
+
+body[data-member="Kavya" i] .workspace,
+body[data-member="Srishti" i] .workspace {
+    --actions-width: 260px;
+}
+
+
+/* ALTAMASH */
+
+body[data-module="branches"] .workspace {
+    --actions-width: 250px;
+}
+
+
+/* SONALI */
+
+body[data-module="vendors"] .workspace {
+    --actions-width: 220px;
+}
+
+
+/* ================= ACTION COLUMN ALIGNMENT ================= */
+
+body:is(
+    [data-module="users"],
+    [data-module="branches"],
+    [data-module="vendors"]
+) .workspace .table-scroll th:last-child,
+
+body:is(
+    [data-module="users"],
+    [data-module="branches"],
+    [data-module="vendors"]
+) .workspace .table-scroll td:last-child:not(.empty) {
+    width: var(--actions-width);
+
+    min-width: 0;
+    max-width: none;
+
+    text-align: right;
+
+    overflow: visible;
+}
+
+
+/* ================= ACTION BUTTON CONTAINER ================= */
+
+.workspace .table-scroll .actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: nowrap;
+
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ================= ACTION BUTTON SIZE ================= */
+
+.workspace .actions .action {
+    height: 34px;
+    min-height: 34px;
+
+    padding: 0 12px;
+
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   USERS MASTER TABLE
+   ARAVINTH, KAVYA AND SRISHTI
+   ========================================================== */
+
+body[data-module="users"]
+.workspace .table-scroll table {
+    min-width: 960px;
+}
+
+
+/* ================= USER ID ================= */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(1) {
+    width: 9%;
+}
+
+
+/* ================= USER NAME ================= */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(2) {
+    width: 23%;
+}
+
+
+/* ================= USER EMAIL ================= */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(3) {
+    width: auto;
+}
+
+
+/* ================= WALLET BALANCE ================= */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(4) {
+    width: 18%;
+}
+
+
+/* ================= USER ACTIONS ================= */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(5) {
+    width: var(--actions-width);
+}
+
+
+/* ==========================================================
+   USERS TABLE WITHOUT USER ID
+   SUPPORT FOR FOUR COLUMN LAYOUT
+   ========================================================== */
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(4):last-child)
+th:nth-child(1) {
+    width: 27%;
+}
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(4):last-child)
+th:nth-child(2) {
+    width: auto;
+}
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(4):last-child)
+th:nth-child(3) {
+    width: 19%;
+}
+
+body[data-module="users"]
+#tableHead:has(th:nth-child(4):last-child)
+th:nth-child(4) {
+    width: var(--actions-width);
+}
+
+
+/* ==========================================================
+   ALTAMASH - VENDOR BRANCH MASTER TABLE
+   ========================================================== */
+
+body[data-module="branches"]
+.workspace .table-scroll table {
+    min-width: 1000px;
+}
+
+
+/* ================= BRANCH ID ================= */
+
+body[data-module="branches"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(1) {
+    width: 10%;
+}
+
+
+/* ================= VENDOR NAME ================= */
+
+body[data-module="branches"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(2) {
+    width: 20%;
+}
+
+
+/* ================= BRANCH ADDRESS ================= */
+
+body[data-module="branches"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(3) {
+    width: auto;
+}
+
+
+/* ================= GOLD QUANTITY ================= */
+
+body[data-module="branches"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(4) {
+    width: 16%;
+}
+
+
+/* ================= BRANCH ACTIONS ================= */
+
+body[data-module="branches"]
+#tableHead:has(th:nth-child(5):last-child)
+th:nth-child(5) {
+    width: var(--actions-width);
+}
+
+
+/* ==========================================================
+   SONALI - VENDOR MASTER TABLE
+   ========================================================== */
+
+body[data-module="vendors"]
+.workspace .table-scroll table {
+    min-width: 1200px;
+}
+
+
+/* ================= VENDOR ID ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(1) {
+    width: 8%;
+}
+
+
+/* ================= VENDOR NAME ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(2) {
+    width: 15%;
+}
+
+
+/* ================= CONTACT PERSON ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(3) {
+    width: 12%;
+}
+
+
+/* ================= CONTACT EMAIL ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(4) {
+    width: auto;
+}
+
+
+/* ================= CONTACT PHONE ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(5) {
+    width: 12%;
+}
+
+
+/* ================= GOLD QUANTITY ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(6) {
+    width: 10%;
+}
+
+
+/* ================= GOLD PRICE ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(7) {
+    width: 10%;
+}
+
+
+/* ================= VENDOR ACTIONS ================= */
+
+body[data-module="vendors"]
+#tableHead:has(th:nth-child(8):last-child)
+th:nth-child(8) {
+    width: var(--actions-width);
+}
+
+
+/* ================= OLD VENDOR TABLE SUPPORT ================= */
+
+body[data-module="vendors"]
+.workspace .table-scroll table:has(
+    #tableHead th:nth-child(9)
+) {
+    table-layout: auto;
+
+    min-width: 1450px;
+}
+
+
+/* ==========================================================
+   EMPTY TABLE MESSAGE
+   ========================================================== */
+
+.workspace .table-scroll td.empty,
+
+body[data-module="users"]
+.workspace .table-scroll td.empty {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    white-space: normal;
+}
+
+
+/* ==========================================================
+   RESPONSIVE DESIGN - TABLET
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    body:is(
+        [data-module="users"],
+        [data-module="branches"],
+        [data-module="vendors"]
+    ) .workspace.page-wrap {
+        padding: 24px;
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE DESIGN - MOBILE
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    body:is(
+        [data-module="users"],
+        [data-module="branches"],
+        [data-module="vendors"]
+    ) .workspace.page-wrap {
+        padding: 20px 16px;
+    }
+
+    .workspace .table-toolbar,
+    .workspace .table-footer,
+
+    body[data-module="users"]
+    .workspace .table-toolbar,
+
+    body[data-module="users"]
+    .workspace .table-footer {
+        padding: 12px 16px;
+    }
+
+    .workspace .table-tools {
+        flex-wrap: wrap;
+    }
+
+    .workspace .table-footer {
+        align-items: flex-start;
+    }
+
+}
+/* ==========================================================
+   DIGITAL GOLD VAULT
+   UNIVERSAL MASTER TABLE SEARCH BAR
+   ========================================================== */
+
+
+/* ================= TABLE TOOLBAR ================= */
+
+body .workspace .table-toolbar,
+body[data-module="users"] .workspace .table-toolbar,
+body[data-module="vendors"] .workspace .table-toolbar,
+body[data-module="branches"] .workspace .table-toolbar {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 14px 20px;
+
+}
+
+
+/* ================= TABLE TOOLS ================= */
+
+.workspace .table-tools {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 12px;
+
+}
+
+
+/* ==========================================================
+   SEARCH BAR CONTAINER
+   ========================================================== */
+
+.workspace .master-search {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    flex: 0 1 350px;
+
+    width: 350px;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    height: 42px;
+
+    margin: 0 0 0 auto;
+
+    padding: 0 13px;
+
+    box-sizing: border-box;
+
+    background: #f8faf6;
+
+    border: 1px solid #dce4d9;
+
+    border-radius: 9px;
+
+    gap: 10px;
+
+    overflow: hidden;
+
+    transition:
+
+        background 0.2s ease,
+
+        border-color 0.2s ease,
+
+        box-shadow 0.2s ease;
+
+}
+
+
+/* ================= SEARCH BAR HOVER ================= */
+
+.workspace .master-search:hover {
+
+    background: #ffffff;
+
+    border-color: #b4c7b7;
+
+}
+
+
+/* ================= SEARCH BAR FOCUS ================= */
+
+.workspace .master-search:focus-within {
+
+    background: #ffffff;
+
+    border-color: #205442;
+
+    box-shadow:
+
+        0 0 0 3px rgba(32, 84, 66, 0.10);
+
+}
+
+
+/* ==========================================================
+   SEARCH ICON
+   ========================================================== */
+
+.workspace .master-search .master-search-icon {
+
+    display: block;
+
+    width: 18px;
+
+    height: 18px;
+
+    min-width: 18px;
+
+    flex-shrink: 0;
+
+    color: #738078;
+
+    transition: color 0.2s ease;
+
+}
+
+
+.workspace .master-search:focus-within
+.master-search-icon {
+
+    color: #205442;
+
+}
+
+
+/* ==========================================================
+   SEARCH INPUT FIELD
+   ========================================================== */
+
+.workspace .master-search input#masterSearch {
+
+    display: block;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: none;
+
+    height: 100%;
+
+    padding: 0;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    outline: none;
+
+    box-shadow: none;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    color: #1c322b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    line-height: normal;
+
+}
+
+
+/* ================= INPUT FOCUS ================= */
+
+.workspace .master-search input#masterSearch:focus {
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+
+}
+
+
+/* ================= PLACEHOLDER TEXT ================= */
+
+.workspace .master-search
+input#masterSearch::placeholder {
+
+    color: #87978b;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    opacity: 1;
+
+}
+
+
+/* ================= SELECTED TEXT ================= */
+
+.workspace .master-search
+input#masterSearch::selection {
+
+    background: #dce9df;
+
+    color: #153e32;
+
+}
+
+
+/* ==========================================================
+   CLEAR SEARCH BUTTON
+   ========================================================== */
+
+.workspace .master-search .master-search-clear {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 26px;
+
+    height: 26px;
+
+    min-width: 26px;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #eaf0e7;
+
+    color: #62776a;
+
+    border: none;
+
+    border-radius: 6px;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.2s ease,
+
+        color 0.2s ease;
+
+}
+
+
+/* ================= CLEAR BUTTON ICON ================= */
+
+.workspace .master-search
+.master-search-clear svg {
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ================= CLEAR BUTTON HOVER ================= */
+
+.workspace .master-search
+.master-search-clear:hover {
+
+    background: #dce8dc;
+
+    color: #153e32;
+
+}
+
+
+/* ================= CLEAR BUTTON ACTIVE ================= */
+
+.workspace .master-search
+.master-search-clear:active {
+
+    background: #cbdacb;
+
+}
+
+.workspace .master-search
+.master-search-clear:focus-visible {
+
+    outline: 2px solid #205442;
+
+    outline-offset: 1px;
+
+}
+
+
+/* ================= HIDE CLEAR BUTTON ================= */
+
+.workspace .master-search
+.master-search-clear[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================================
+   NO SEARCH RESULTS MESSAGE
+   ========================================================== */
+
+.workspace .table-scroll table tbody td.empty {
+
+    height: 150px;
+
+    padding: 40px 20px;
+
+    color: #738078;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: normal;
+
+}
+
+
+/* ==========================================================
+   TABLET RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .workspace .master-search {
+
+        width: 310px;
+
+        flex-basis: 310px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    body .workspace .table-toolbar,
+    body[data-module="users"] .workspace .table-toolbar,
+    body[data-module="vendors"] .workspace .table-toolbar,
+    body[data-module="branches"] .workspace .table-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 14px;
+
+        padding: 14px 16px;
+
+    }
+
+
+    .workspace .table-tools {
+
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .workspace .master-search {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        flex: 0 0 auto;
+
+        height: 42px;
+
+        margin: 0;
+
+    }
+
+
+    .workspace .master-search input#masterSearch {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE DEVICES
+   ========================================================== */
+
+@media (max-width: 420px) {
+
+    .workspace .master-search {
+
+        height: 40px;
+
+        padding: 0 10px;
+
+        gap: 8px;
+
+    }
+
+
+    .workspace .master-search
+    .master-search-icon {
+
+        width: 16px;
+
+        height: 16px;
+
+        min-width: 16px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workspace .master-search,
+
+    .workspace .master-search .master-search-icon,
+
+    .workspace .master-search .master-search-clear {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* ==========================================================
+   END OF MASTER TABLE SEARCH STYLING
+   ========================================================== */

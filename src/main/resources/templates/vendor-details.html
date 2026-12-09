@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org">
@@ -32,7 +31,10 @@
 
 <main class="vendor-page">
 
-    <!-- ================= NAVIGATION ================= -->
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
 
     <header class="vendor-page-nav">
 
@@ -47,7 +49,6 @@
                  stroke-linejoin="round">
 
                 <path d="m12 19-7-7 7-7"/>
-
                 <path d="M5 12h14"/>
 
             </svg>
@@ -65,7 +66,9 @@
     </header>
 
 
-    <!-- ================= PAGE HEADING ================= -->
+    <!-- ==========================================
+         PAGE HEADING
+         ========================================== -->
 
     <section class="vendor-page-heading">
 
@@ -78,14 +81,16 @@
         <h1>Vendor Branch Details</h1>
 
         <p>
-            View all branches associated with
-            the selected vendor.
+            View vendor information and all branches
+            associated with the selected vendor.
         </p>
 
     </section>
 
 
-    <!-- ================= ERROR MESSAGE ================= -->
+    <!-- ==========================================
+         ERROR MESSAGE
+         ========================================== -->
 
     <div id="vendorError"
          class="vendor-error"
@@ -94,7 +99,9 @@
     </div>
 
 
-    <!-- ================= GREEN VENDOR BANNER ================= -->
+    <!-- ==========================================
+         VENDOR PROFILE BANNER
+         ========================================== -->
 
     <section class="vendor-profile-banner">
 
@@ -131,18 +138,146 @@
 
             </span>
 
-            <h2 id="vendorName">Loading...</h2>
+            <!-- Vendor Name -->
 
-            <p id="vendorEmail">Loading...</p>
+            <h2 id="vendorName">
+
+                Loading...
+
+            </h2>
+
+            <!-- Styled Vendor Email -->
+
+            <p id="vendorEmail">
+
+                Loading email...
+
+            </p>
 
         </div>
 
     </section>
 
 
-    <!-- ================= VENDOR BRANCH TABLE ================= -->
+    <!-- ==========================================
+         VENDOR INFORMATION CARD
+         ========================================== -->
+
+    <section class="vendor-details-card">
+
+        <div class="vendor-details-heading">
+
+            <h2>Vendor Information</h2>
+
+            <p>
+                Description and official website of the vendor.
+            </p>
+
+        </div>
+
+
+        <div class="vendor-details-content">
+
+
+            <!-- ==================================
+                 DESCRIPTION CARD
+                 ================================== -->
+
+            <div class="vendor-detail-item">
+
+                <span class="vendor-detail-label">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16
+                                 a2 2 0 0 0 2 2h12
+                                 a2 2 0 0 0 2-2V8z"/>
+
+                        <path d="M14 2v6h6"/>
+
+                        <path d="M8 13h8"/>
+
+                        <path d="M8 17h8"/>
+
+                    </svg>
+
+                    Description
+
+                </span>
+
+                <p id="vendorDescription"
+                   class="vendor-description">
+
+                    Loading description...
+
+                </p>
+
+            </div>
+
+
+            <!-- ==================================
+                 WEBSITE URL CARD
+                 ================================== -->
+
+            <div class="vendor-detail-item">
+
+                <span class="vendor-detail-label">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="10"/>
+
+                        <path d="M2 12h20"/>
+
+                        <ellipse cx="12"
+                                 cy="12"
+                                 rx="4"
+                                 ry="10"/>
+
+                    </svg>
+
+                    Website URL
+
+                </span>
+
+                <a id="vendorWebsite"
+                   class="vendor-website"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Loading website...
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         VENDOR BRANCH TABLE
+         ========================================== -->
 
     <section class="vendor-table-card">
+
+
+        <!-- Table Heading -->
 
         <div class="vendor-table-heading">
 
@@ -154,6 +289,9 @@
             </p>
 
         </div>
+
+
+        <!-- Table Container -->
 
         <div class="vendor-table-wrapper">
 
@@ -181,6 +319,9 @@
 
                 </thead>
 
+
+                <!-- Dynamic Branch Records -->
+
                 <tbody id="branchTableBody">
 
                 <tr>
@@ -201,7 +342,9 @@
         </div>
 
 
-        <!-- ================= PAGINATION ================= -->
+        <!-- ======================================
+             TABLE PAGINATION
+             ====================================== -->
 
         <div class="vendor-table-footer">
 
@@ -214,6 +357,7 @@
             <nav id="branchPagination"
                  class="branch-pagination"
                  aria-label="Branch pagination">
+
             </nav>
 
         </div>
@@ -221,7 +365,9 @@
     </section>
 
 
-    <!-- ================= PAGE FOOTER ================= -->
+    <!-- ==========================================
+         PAGE FOOTER
+         ========================================== -->
 
     <footer class="vendor-page-footer">
 

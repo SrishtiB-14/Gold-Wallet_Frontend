@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="vault-api-base"
+          th:content="${backendBaseUrl}"
+          content="http://localhost:8081">
+
+    <title>
+        Branch Transactions | Digital Gold Vault
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/vault.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/payment-history.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/branch-transactions.css}">
+
+    <script defer
+            th:src="@{/js/branch-transactions.js}">
+    </script>
+
+</head>
+
+<body th:attr="data-branch-id=${branchId}">
+
+<main class="payment-page branch-history">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="payment-nav">
+
+        <a class="back-link"
+           th:href="@{/modules/altamash}">
+
+            ← Back to branches
+
+        </a>
+
+        <span class="payment-brand">
+            DIGITAL GOLD VAULT
+        </span>
+
+    </header>
+
+    <!-- ================= PAGE HEADING ================= -->
+
+    <section class="payment-page-heading">
+
+        <span class="payment-kicker">
+            BRANCH TRANSACTION MANAGEMENT
+        </span>
+
+        <h1>Branch Transaction History</h1>
+
+        <p>
+            View transactions associated with
+            the selected vendor branch.
+        </p>
+
+    </section>
+
+    <!-- ================= ERROR MESSAGE ================= -->
+
+    <div id="branchError"
+         class="payment-error"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- ================= GREEN BRANCH BANNER ================= -->
+
+    <section class="user-profile">
+
+        <div class="user-avatar">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M3 9l2-5h14l2 5"/>
+
+                <path d="M3 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M9 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M15 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M5 15v6h14v-6"/>
+
+                <path d="M10 21v-5h4v5"/>
+
+            </svg>
+
+        </div>
+
+        <div class="user-information">
+
+            <span class="profile-label">
+                BRANCH DETAILS
+            </span>
+
+            <h2 id="branchName">Loading...</h2>
+
+            <p id="branchAddress">Loading...</p>
+
+            <p id="branchIdentifier"
+               class="branch-identifier">
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TRANSACTION TABLE ================= -->
+
+    <section class="payment-table-card">
+
+        <div class="payment-table-heading">
+
+            <h2>Branch Transactions</h2>
+
+        </div>
+
+        <div class="payment-table-wrapper">
+
+            <table class="history-table branch-transaction-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Transaction Type</th>
+
+                    <th>Transaction Status</th>
+
+                    <th>Gold Quantity</th>
+
+                    <th>Amount</th>
+
+                    <th>Date &amp; Time</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="transactionTableBody">
+
+                <tr>
+
+                    <td colspan="5"
+                        class="payment-empty">
+
+                        Loading transactions...
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- ================= PAGINATION ================= -->
+
+        <div class="payment-table-footer">
+
+            <div class="payment-pagination"
+                 id="transactionPagination">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="payment-page-footer">
+
+        <span>Digital Gold Vault</span>
+
+        <span>Branch Management</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

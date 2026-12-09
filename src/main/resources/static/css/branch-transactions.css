@@ -1,0 +1,275 @@
+
+/* ==========================================================
+   DIGITAL GOLD VAULT - BRANCH TRANSACTION HISTORY
+   ========================================================== */
+
+.branch-history {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 48px;
+}
+
+
+/* ================= GREEN PROFILE BANNER ================= */
+
+.branch-history .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    min-height: 150px;
+
+    padding: 30px;
+    margin-bottom: 28px;
+
+    background: linear-gradient(
+            110deg,
+            #153e32,
+            #285a43
+    );
+
+    border: 1px solid #153e32;
+    border-radius: 16px;
+}
+
+.branch-history .user-information {
+    min-width: 0;
+}
+
+.branch-history .user-information p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.branch-history .branch-identifier {
+    font-size: 12px;
+    color: #d8c493;
+    margin-top: 7px;
+}
+
+
+/* ================= TABLE CONTAINER ================= */
+
+.branch-history .payment-table-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e8df;
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+.branch-history .payment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ================= TABLE ALIGNMENT ================= */
+
+.branch-transaction-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    text-align: left;
+}
+
+.branch-transaction-table th:nth-child(1) {
+    width: 24%;
+}
+
+.branch-transaction-table th:nth-child(2) {
+    width: 18%;
+}
+
+.branch-transaction-table th:nth-child(3) {
+    width: 16%;
+}
+
+.branch-transaction-table th:nth-child(4) {
+    width: 18%;
+}
+
+.branch-transaction-table th:nth-child(5) {
+    width: 24%;
+}
+
+
+/* ================= TABLE HEADINGS ================= */
+
+.branch-history .branch-transaction-table th {
+    position: static;
+
+    padding: 16px 24px;
+
+    background: #f3f5ef;
+
+    color: #637267;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+
+/* ================= TABLE ROWS ================= */
+
+.branch-history .branch-transaction-table td {
+    padding: 18px 24px;
+
+    height: 58px;
+
+    color: #42564b;
+    font-size: 13px;
+    line-height: 1.5;
+
+    max-width: none;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid #edf0e9;
+}
+
+.branch-transaction-table tbody tr:hover td {
+    background: #f9fbf7;
+}
+
+.branch-history .transaction-type {
+    font-weight: 650;
+    color: #1c322b;
+    white-space: normal;
+}
+
+
+/* ================= GOLD QUANTITY ================= */
+
+.branch-history .transaction-quantity {
+    color: #a47b29;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ================= AMOUNT ================= */
+
+.branch-history .payment-amount {
+    color: #205442;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ================= DATE ================= */
+
+.branch-history .transaction-date {
+    color: #738078;
+    font-size: 12px;
+}
+
+
+/* ================= STATUS BADGES ================= */
+
+.branch-history .history-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.branch-history .history-success {
+    color: #247346;
+    background: #e4f3e8;
+    border: 1px solid #cce7d3;
+}
+
+.branch-history .history-failed {
+    color: #ad3e38;
+    background: #fce9e7;
+    border: 1px solid #f0d2cf;
+}
+
+.branch-history .history-neutral {
+    color: #886a2f;
+    background: #f7efdb;
+    border: 1px solid #e9ddc0;
+}
+
+
+/* ================= PAGINATION ================= */
+
+.branch-history .payment-table-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 16px 24px;
+
+    border-top: 1px solid #e4e8df;
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.branch-history .branch-transaction-table td.payment-empty {
+    padding: 50px 20px;
+
+    text-align: center;
+
+    color: #738078;
+
+    white-space: normal;
+}
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .branch-history {
+        padding: 30px 32px;
+    }
+
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 760px) {
+
+    .branch-history {
+        padding: 24px 18px;
+    }
+
+    .branch-history .user-profile {
+        min-height: 125px;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .branch-history .branch-transaction-table td,
+    .branch-history .branch-transaction-table th {
+        padding: 14px 18px;
+    }
+
+    .branch-history .payment-table-footer {
+        padding: 14px 18px;
+    }
+
+}

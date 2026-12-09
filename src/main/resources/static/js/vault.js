@@ -160,20 +160,20 @@ window.Vault = (() => {
                 rows: result.content.map(mapper),
 
                 page: result.number ??
-                      result.page?.number ??
-                      page,
+                    result.page?.number ??
+                    page,
 
                 size: result.size ??
-                      result.page?.size ??
-                      size,
+                    result.page?.size ??
+                    size,
 
                 total: result.totalElements ??
-                       result.page?.totalElements ??
-                       0,
+                    result.page?.totalElements ??
+                    0,
 
                 totalPages: result.totalPages ??
-                            result.page?.totalPages ??
-                            0
+                    result.page?.totalPages ??
+                    0
             };
         },
 
@@ -231,7 +231,7 @@ window.Vault = (() => {
             ) {
 
                 const result = await this.request(
-                    `/api/vendor-branches?${params}`
+                    `/altamash?${params}`
                 );
 
                 return this.normalizePage(
@@ -451,7 +451,7 @@ window.Vault = (() => {
                 key === 'branches'
             ) {
 
-                endpoint = '/api/vendor-branches';
+                endpoint = '/altamash';
             }
 
             else {
@@ -1159,7 +1159,7 @@ window.Vault = (() => {
                             ? 'money-cell'
 
                             : f.key === 'name' ||
-                              f.key === 'vendorName'
+                            f.key === 'vendorName'
 
                                 ? 'name-cell'
 
@@ -1238,8 +1238,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // KAVYA - PHYSICAL GOLD
+                // ==========================================
+                // KAVYA - PHYSICAL GOLD
             // ==========================================
 
             else if (
@@ -1263,8 +1263,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // SRISHTI - GOLD HOLDINGS
+                // ==========================================
+                // SRISHTI - GOLD HOLDINGS
             // ==========================================
 
             else if (
@@ -1287,8 +1287,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // SONALI - VENDOR BRANCHES
+                // ==========================================
+                // SONALI - VENDOR BRANCHES
             // ==========================================
 
             else if (
@@ -1311,8 +1311,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // ALTAMASH - BRANCH TRANSACTIONS
+                // ==========================================
+                // ALTAMASH - BRANCH TRANSACTIONS
             // ==========================================
 
             else if (
@@ -1335,8 +1335,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // DEFAULT VIEW BUTTON
+                // ==========================================
+                // DEFAULT VIEW BUTTON
             // ==========================================
 
             else {
@@ -1785,7 +1785,7 @@ window.Vault = (() => {
                     ].includes(f.key)
 
                         ? row.address?.[f.key] ??
-                          f.defaultValue
+                        f.defaultValue
 
                         : row[f.key]
 
@@ -1807,10 +1807,10 @@ window.Vault = (() => {
                 const placeholder = f.required
 
                     ? 'Select ' +
-                      f.label.toLowerCase()
+                    f.label.toLowerCase()
 
                     : 'No ' +
-                      f.label.toLowerCase();
+                    f.label.toLowerCase();
 
 
                 control.append(
@@ -1825,8 +1825,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // TEXTAREA FIELD
+                // ==========================================
+                // TEXTAREA FIELD
             // ==========================================
 
             else if (f.kind === 'textarea') {
@@ -1839,8 +1839,8 @@ window.Vault = (() => {
             }
 
 
-            // ==========================================
-            // INPUT FIELD
+                // ==========================================
+                // INPUT FIELD
             // ==========================================
 
             else {

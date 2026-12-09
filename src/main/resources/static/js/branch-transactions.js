@@ -486,7 +486,7 @@
 
             const response = await fetch(
 
-                `${apiBase}/api/vendor-branches/${encodeURIComponent(branchId)}`
+                `${apiBase}/altamash/${encodeURIComponent(branchId)}`
 
             );
 
@@ -537,15 +537,15 @@
 
             const branchName = [
 
-                branch.vendorName,
+                    branch.vendorName,
 
-                branch.city
+                    branch.city
 
-            ]
+                ]
 
-                .filter(Boolean)
+                    .filter(Boolean)
 
-                .join(' - ')
+                    .join(' - ')
 
                 || 'Vendor branch';
 

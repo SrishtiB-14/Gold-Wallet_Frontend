@@ -72,11 +72,11 @@
     overflow: hidden;
 
     box-shadow:
-        0 5px 16px rgba(21, 62, 50, 0.10);
+            0 5px 16px rgba(21, 62, 50, 0.10);
 
     transition:
-        transform 0.22s ease,
-        box-shadow 0.22s ease;
+            transform 0.22s ease,
+            box-shadow 0.22s ease;
 
 }
 
@@ -115,7 +115,7 @@
     transform: scale(1.045);
 
     box-shadow:
-        0 8px 20px rgba(21, 62, 50, 0.18);
+            0 8px 20px rgba(21, 62, 50, 0.18);
 
 }
 

@@ -274,7 +274,7 @@
 
     const module = modules[
         document.body.dataset.module
-    ];
+        ];
 
     if (module) {
 

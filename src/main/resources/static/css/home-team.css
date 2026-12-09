@@ -1,0 +1,192 @@
+/* ==========================================================
+   DIGITAL GOLD VAULT
+   HOMEPAGE TEAM PHOTOGRAPH STYLING
+   ========================================================== */
+
+
+/* ================= TEAM MEMBER CARD ================= */
+
+#home .team-card {
+
+    min-height: 284px;
+
+    padding: 18px 20px;
+
+    text-align: center;
+
+}
+
+
+/* ================= CARD TOP SECTION ================= */
+
+#home .card-top {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding-top: 20px;
+
+}
+
+
+/* ================= MEMBER NUMBER ================= */
+
+#home .member-number {
+
+    position: absolute;
+
+    top: 0;
+
+    right: 0;
+
+}
+
+
+/* ==========================================================
+   CIRCULAR PROFILE PHOTO FRAME
+   ========================================================== */
+
+#home .member-photo-frame {
+
+    display: block;
+
+    width: min(100%, 148px);
+
+    aspect-ratio: 1;
+
+    padding: 4px;
+
+    border: 2px solid var(--green, #205442);
+
+    border-radius: 50%;
+
+    background: var(--gold, #d6ad62);
+
+    overflow: hidden;
+
+    box-shadow:
+            0 5px 16px rgba(21, 62, 50, 0.10);
+
+    transition:
+            transform 0.22s ease,
+            box-shadow 0.22s ease;
+
+}
+
+
+/* ==========================================================
+   PROFILE PHOTOGRAPH
+   ========================================================== */
+
+#home .member-photo {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    object-position: center 0%;
+
+    background: #ffffff;
+
+}
+
+
+/* ==========================================================
+   PHOTO HOVER ANIMATION
+   ========================================================== */
+
+#home .team-card:hover .member-photo-frame,
+
+#home .team-card:focus-visible .member-photo-frame {
+
+    transform: scale(1.045);
+
+    box-shadow:
+            0 8px 20px rgba(21, 62, 50, 0.18);
+
+}
+
+
+/* ================= TEAM MEMBER NAME ================= */
+
+#home .team-card h3 {
+
+    margin: 16px 0 22px;
+
+    font-size: 18px;
+
+    text-align: center;
+
+}
+
+
+/* ================= EXPLORE MODULE ================= */
+
+#home .card-bottom {
+
+    text-align: left;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 760px) {
+
+    #home .team-card {
+
+        min-height: 240px;
+
+        padding: 14px;
+
+    }
+
+    #home .member-photo-frame {
+
+        width: min(100%, 126px);
+
+    }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #home .team-card,
+
+    #home .member-photo-frame {
+
+        transition: none;
+
+    }
+
+    #home .team-card:hover,
+
+    #home .team-card:hover .member-photo-frame,
+
+    #home .team-card:focus-visible .member-photo-frame {
+
+        transform: none;
+
+    }
+
+}

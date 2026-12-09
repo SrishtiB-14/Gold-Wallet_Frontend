@@ -21,7 +21,7 @@
 
     ).replace(/\/+$/, '');
 
-    // ================= PAGINATION =================
+    // ================= PAGINATION STATE =================
 
     let transactions = [];
 
@@ -38,6 +38,7 @@
             value === '' ||
             !Number.isFinite(Number(value))
         ) {
+
             return '—';
         }
 
@@ -52,7 +53,6 @@
             maximumFractionDigits: 2
 
         }).format(Number(value));
-
     }
 
     // ================= FORMAT GOLD QUANTITY =================
@@ -64,6 +64,7 @@
             value === '' ||
             !Number.isFinite(Number(value))
         ) {
+
             return '—';
         }
 
@@ -74,7 +75,6 @@
             maximumFractionDigits: 2
 
         }) + ' g';
-
     }
 
     // ================= FORMAT ENUM VALUES =================
@@ -82,6 +82,7 @@
     function formatValue(value) {
 
         if (!value) {
+
             return '—';
         }
 
@@ -92,14 +93,14 @@
             .toLowerCase()
 
             .replace(/\b\w/g, c => c.toUpperCase());
-
     }
 
-    // ================= FORMAT DATE =================
+    // ================= FORMAT DATE AND TIME =================
 
     function formatDate(value) {
 
         if (!value) {
+
             return '—';
         }
 
@@ -109,7 +110,6 @@
 
             return String(value)
                 .replace('T', ' ');
-
         }
 
         return new Intl.DateTimeFormat('en-IN', {
@@ -124,10 +124,11 @@
 
             minute: '2-digit',
 
+            second: '2-digit',
+
             hour12: true
 
         }).format(date);
-
     }
 
     // ================= CREATE TABLE CELL =================
@@ -141,7 +142,6 @@
         td.className = className;
 
         return td;
-
     }
 
     // ================= TRANSACTION STATUS =================
@@ -154,41 +154,51 @@
 
         badge.className = 'history-status';
 
-        badge.textContent = formatValue(status);
+        badge.textContent =
+            formatValue(status);
 
         const normalized = String(status ?? '')
+
             .trim()
+
             .toUpperCase();
 
         if (normalized === 'SUCCESS') {
 
-            badge.classList.add('history-success');
+            badge.classList.add(
+                'history-success'
+            );
 
         } else if (normalized === 'FAILED') {
 
-            badge.classList.add('history-failed');
+            badge.classList.add(
+                'history-failed'
+            );
 
         } else {
 
-            badge.classList.add('history-neutral');
-
+            badge.classList.add(
+                'history-neutral'
+            );
         }
 
         td.append(badge);
 
         return td;
-
     }
 
-    // ================= EMPTY STATE =================
+    // ================= EMPTY AND LOADING STATE =================
 
     function showMessage(message) {
 
         const tr = document.createElement('tr');
 
         const td = cell(
+
             message,
+
             'payment-empty'
+
         );
 
         td.colSpan = 5;
@@ -197,7 +207,6 @@
 
         $('transactionTableBody')
             .replaceChildren(tr);
-
     }
 
     // ================= RENDER TRANSACTIONS =================
@@ -208,18 +217,23 @@
 
         tbody.replaceChildren();
 
+        // No transactions available
+
         if (transactions.length === 0) {
 
             showMessage(
+
                 'No transactions found for this branch.'
+
             );
 
             $('transactionPagination')
                 .replaceChildren();
 
             return;
-
         }
+
+        // Get current page records
 
         const start = currentPage * pageSize;
 
@@ -239,10 +253,13 @@
                 // Transaction type
 
                 cell(
+
                     formatValue(
                         transaction.transactionType
                     ),
+
                     'transaction-type'
+
                 ),
 
                 // Transaction status
@@ -254,43 +271,57 @@
                 // Gold quantity
 
                 cell(
+
                     formatQuantity(
                         transaction.quantity
                     ),
+
                     'transaction-quantity'
+
                 ),
 
-                // Amount
+                // Transaction amount
 
                 cell(
+
                     formatAmount(
                         transaction.amount
                     ),
+
                     'payment-amount'
+
                 ),
 
                 // Date and time
 
                 cell(
+
                     formatDate(
-                        transaction.createdAt
+
+                        transaction.createdAt ??
+                        transaction.CreatedAt
+
                     ),
+
                     'transaction-date'
+
                 )
 
             );
 
             tbody.append(tr);
-
         }
 
         renderPagination();
-
     }
 
     // ================= PAGINATION BUTTON =================
 
-    function pageButton(label, page, disabled = false) {
+    function pageButton(
+        label,
+        page,
+        disabled = false
+    ) {
 
         const button = document.createElement('button');
 
@@ -311,7 +342,6 @@
         });
 
         return button;
-
     }
 
     // ================= RENDER PAGINATION =================
@@ -323,22 +353,33 @@
         nav.replaceChildren();
 
         const totalPages = Math.ceil(
+
             transactions.length / pageSize
+
         );
 
         if (totalPages <= 1) {
+
             return;
         }
+
+        // Previous page
 
         nav.append(
 
             pageButton(
+
                 '‹',
+
                 currentPage - 1,
+
                 currentPage === 0
+
             )
 
         );
+
+        // Generate page numbers
 
         const pages = [...new Set([
 
@@ -372,30 +413,37 @@
                 dots.textContent = '…';
 
                 nav.append(dots);
-
             }
 
             const button = pageButton(
+
                 page + 1,
+
                 page
+
             );
+
+            // Highlight current page
 
             if (page === currentPage) {
 
                 button.classList.add('active');
 
                 button.setAttribute(
-                    'aria-current',
-                    'page'
-                );
 
+                    'aria-current',
+
+                    'page'
+
+                );
             }
 
             nav.append(button);
 
             previous = page;
-
         }
+
+        // Next page
 
         nav.append(
 
@@ -410,7 +458,6 @@
             )
 
         );
-
     }
 
     // ================= LOAD BRANCH TRANSACTIONS =================
@@ -421,6 +468,8 @@
 
         try {
 
+            // Validate branch ID
+
             if (
                 !branchId ||
                 !/^\d+$/.test(branchId)
@@ -429,25 +478,29 @@
                 throw new Error(
                     'Invalid branch ID.'
                 );
-
             }
 
-            // Altamash backend API
+            // ==========================================
+            // ALTAMASH'S ACTUAL BACKEND API
+            // ==========================================
 
             const response = await fetch(
 
-                `${apiBase}/altamash/${encodeURIComponent(branchId)}/transactions`
+                `${apiBase}/altamash/${encodeURIComponent(branchId)}`
 
             );
+
+            // Handle errors
 
             if (!response.ok) {
 
                 if (response.status === 404) {
 
                     throw new Error(
-                        'Vendor branch not found.'
-                    );
 
+                        'Vendor branch not found.'
+
+                    );
                 }
 
                 throw new Error(
@@ -455,40 +508,88 @@
                     `Unable to load transactions (${response.status}).`
 
                 );
-
             }
 
             const result = await response.json();
 
-            if (!Array.isArray(result?.transactions)) {
+            // ==========================================
+            // ACTUAL BACKEND RESPONSE STRUCTURE
+            // ==========================================
+
+            const branch = result?.vendorBranch;
+
+            if (
+
+                !branch ||
+
+                !Array.isArray(result.transactionHistory)
+
+            ) {
 
                 throw new Error(
-                    'Invalid transaction history response.'
-                );
 
+                    'Invalid transaction history response.'
+
+                );
             }
 
-            // Display branch information
+            // ================= BRANCH NAME =================
+
+            const branchName = [
+
+                    branch.vendorName,
+
+                    branch.city
+
+                ]
+
+                    .filter(Boolean)
+
+                    .join(' - ')
+
+                || 'Vendor branch';
+
+            // ================= COMPLETE ADDRESS =================
+
+            const address = [
+
+                branch.street,
+
+                branch.city,
+
+                branch.state,
+
+                branch.postalCode,
+
+                branch.country
+
+            ]
+
+                .filter(Boolean)
+
+                .join(', ');
+
+            // ================= DISPLAY BRANCH DETAILS =================
 
             $('branchName').textContent =
-
-                result.branchName ?? '—';
+                branchName;
 
             $('branchAddress').textContent =
-
-                result.address ?? '—';
+                address || '—';
 
             $('branchIdentifier').textContent =
 
-                `Branch ID: ${result.branchId ?? branchId}`;
+                `Branch ID: ${branch.branchId ?? branchId}`;
+
+            // Update browser tab title
 
             document.title =
 
-                `${result.branchName || 'Branch'} | Transactions`;
+                `${branchName} | Transactions`;
 
-            // Store transactions
+            // ================= STORE TRANSACTIONS =================
 
-            transactions = result.transactions;
+            transactions = result.transactionHistory;
 
             currentPage = 0;
 
@@ -505,7 +606,6 @@
             $('branchIdentifier').textContent = '';
 
             $('branchError').textContent =
-
                 error.message;
 
             $('branchError').hidden = false;
@@ -514,11 +614,11 @@
                 .replaceChildren();
 
             showMessage(
+
                 'Branch transactions unavailable.'
+
             );
-
         }
-
     }
 
     // ================= INITIALIZE PAGE =================

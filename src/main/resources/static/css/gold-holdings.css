@@ -1,0 +1,473 @@
+
+/* ==========================================================
+   DIGITAL GOLD VAULT - VIRTUAL GOLD HOLDINGS PAGE
+   ========================================================== */
+
+
+/* ================= PAGE LAYOUT ================= */
+
+.gold-page {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 48px;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.gold-page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.gold-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #dce5da;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #205442;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.18s ease;
+}
+
+.gold-back-link:hover {
+    background: #eaf0e9;
+}
+
+.gold-back-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gold-page-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #738078;
+}
+
+
+/* ================= PAGE HEADING ================= */
+
+.gold-page-heading {
+    margin-bottom: 26px;
+}
+
+.gold-page-kicker {
+    color: #738078;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.gold-page-heading h1 {
+    color: #1c322b;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+
+    margin: 10px 0;
+}
+
+.gold-page-heading p {
+    color: #738078;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   GREEN USER PROFILE BANNER
+   Same design as Payment History page
+   ========================================================== */
+
+.gold-profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    min-height: 150px;
+
+    padding: 30px;
+    margin: 0 0 28px;
+
+    background: linear-gradient(
+        110deg,
+        #153e32,
+        #285a43
+    );
+
+    border: 1px solid #153e32;
+    border-radius: 16px;
+
+    color: #ffffff;
+}
+
+
+/* ================= USER AVATAR ================= */
+
+.gold-banner-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+
+    background: #ffffff15;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+
+    color: #e7c47d;
+}
+
+.gold-banner-avatar svg {
+    width: 35px;
+    height: 35px;
+}
+
+
+/* ================= USER INFORMATION ================= */
+
+.gold-banner-information {
+    min-width: 0;
+}
+
+.gold-banner-label {
+    color: #d8c493;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.gold-banner-information h2 {
+    color: #ffffff;
+
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+
+    margin: 7px 0;
+
+    overflow-wrap: anywhere;
+}
+
+.gold-banner-information p {
+    color: #d3e1d8;
+
+    font-size: 14px;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= MAIN DETAILS CONTAINER ================= */
+
+.gold-user-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e8df;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 24px rgba(24, 59, 42, 0.04);
+
+    overflow: hidden;
+}
+
+.gold-card-heading {
+    padding: 22px 24px;
+    border-bottom: 1px solid #e4e8df;
+}
+
+.gold-card-heading h2 {
+    color: #1c322b;
+
+    font-size: 19px;
+    font-weight: 650;
+
+    margin: 0;
+}
+
+
+/* ================= DETAILS GRID ================= */
+
+.gold-page .gold-details-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+    padding: 28px;
+
+    border: none;
+}
+
+
+/* ================= WALLET BALANCE CARD ================= */
+
+.gold-wallet-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-width: 0;
+    min-height: 175px;
+
+    padding: 25px;
+
+    background: #f5f8f3;
+
+    border: 1px solid #dce6d9;
+    border-radius: 14px;
+}
+
+.gold-wallet-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #205442;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gold-wallet-label svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+.gold-wallet-value {
+    color: #205442;
+
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.gold-wallet-caption {
+    color: #738078;
+
+    font-size: 14px;
+}
+
+
+/* ================= TOTAL GOLD HOLDINGS CARD ================= */
+
+.gold-page .gold-holdings-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-width: 0;
+    min-height: 175px;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #fcfaf4,
+        #f9f2e1
+    );
+
+    border: 1.5px solid #c49d47;
+    border-radius: 14px;
+}
+
+.gold-page .gold-holdings-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #a47b29;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gold-page .gold-holdings-label svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+.gold-page .gold-holdings-value {
+    color: #b28a33;
+
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.gold-page .gold-holdings-caption {
+    color: #82765d;
+
+    font-size: 14px;
+}
+
+
+/* ================= ERROR MESSAGE ================= */
+
+.gold-page-error {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+
+    border: 1px solid #ecd1c8;
+    border-radius: 9px;
+
+    background: #fff3ef;
+    color: #a14335;
+
+    font-size: 13px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.gold-page-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 35px;
+    padding: 22px 0;
+
+    border-top: 1px solid #e4e8df;
+
+    color: #879087;
+    font-size: 12px;
+}
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .gold-page {
+        padding: 30px 32px;
+    }
+
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 760px) {
+
+    .gold-page {
+        padding: 24px 18px;
+    }
+
+    .gold-page-nav {
+        margin-bottom: 25px;
+    }
+
+    .gold-page-brand {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .gold-page-heading h1 {
+        font-size: 29px;
+    }
+
+    .gold-profile-banner {
+        min-height: 125px;
+
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .gold-banner-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .gold-banner-avatar svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .gold-banner-information h2 {
+        font-size: 21px;
+    }
+
+    .gold-banner-information p {
+        font-size: 12px;
+    }
+
+    .gold-page .gold-details-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .gold-card-heading {
+        padding: 18px;
+    }
+
+    .gold-card-heading h2 {
+        font-size: 17px;
+    }
+
+    .gold-wallet-card,
+    .gold-page .gold-holdings-card {
+        padding: 22px;
+        min-height: 150px;
+    }
+
+    .gold-wallet-value,
+    .gold-page .gold-holdings-value {
+        font-size: 30px;
+    }
+
+}

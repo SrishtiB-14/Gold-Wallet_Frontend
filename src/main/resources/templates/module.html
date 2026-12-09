@@ -3,25 +3,26 @@
 
 <head>
 
-    <!-- ==================== META INFORMATION ==================== -->
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="vault-api-base" th:content="${backendBaseUrl}" content="http://localhost:8081">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="vault-api-base"
+          th:content="${backendBaseUrl}"
+          content="http://localhost:8081">
 
     <title th:text="${moduleTitle} + ' | Digital Gold Vault'">
         Digital Gold Vault
     </title>
 
-
-    <!-- ==================== CSS ==================== -->
+    <!-- CSS -->
 
     <link rel="stylesheet"
           th:href="@{/css/vault.css}"
           href="/css/vault.css">
 
-
-    <!-- ==================== JAVASCRIPT ==================== -->
+    <!-- JavaScript -->
 
     <script defer
             th:src="@{/js/icons.js}"
@@ -40,59 +41,51 @@
 
 </head>
 
-
 <body th:attr="data-module=${moduleKey},data-member=${memberName}">
-
-<!-- ==================== MAIN WORKSPACE ==================== -->
 
 <main class="workspace page-wrap">
 
-    <!-- Back to Home -->
+    <!-- ================= BACK TO HOME ================= -->
 
     <a class="back-link"
        th:href="@{/}"
        href="/">
+
         ← Back to home
+
     </a>
 
 
-    <!-- ==================== MODULE HEADING ==================== -->
+    <!-- ================= MODULE HEADING ================= -->
 
     <section class="module-heading master-heading">
 
         <div>
 
-            <!-- Team Member Name and Icon -->
-
             <span class="module-kicker">
 
-                    <span id="headingIcon"></span>
+                <span id="headingIcon"></span>
 
-                    <span th:text="${memberName}">
-                        Team member
-                    </span>
-
+                <span th:text="${memberName}">
+                    Team member
                 </span>
 
-
-            <!-- Master Table Title -->
+            </span>
 
             <h1 id="moduleTitle"
                 th:text="${moduleTitle}">
+
                 Master table
+
             </h1>
 
-
-            <!-- Module Description -->
-
             <p id="moduleDescription">
+
                 Manage records from the shared database.
+
             </p>
 
         </div>
-
-
-        <!-- Add Record Button -->
 
         <button class="primary"
                 id="addRecord"
@@ -105,61 +98,112 @@
     </section>
 
 
-    <!-- ==================== MASTER TABLE ==================== -->
+    <!-- ================= MASTER TABLE ================= -->
 
-    <section class="table-card" aria-label="Master table">
+    <section class="table-card"
+             aria-label="Master table">
 
-        <!-- ==================== TABLE TOOLBAR ==================== -->
+        <!-- ================= TABLE TOOLBAR ================= -->
 
         <div class="table-toolbar">
 
-            <!-- Table Controls -->
+            <!-- Record Count and Rows Per Page -->
 
             <div class="table-tools">
-
-                <!-- Total Record Count -->
 
                 <span class="total"
                       id="total"
                       aria-live="polite">
-                        — records
-                    </span>
 
+                    — records
 
-                <!-- Rows Per Page -->
+                </span>
 
                 <label for="pageSize">Rows</label>
 
                 <select id="pageSize">
 
-                    <option>10</option>
-                    <option>25</option>
-                    <option>50</option>
-                    <option>100</option>
+                    <option value="10">10</option>
+
+                    <option value="25">25</option>
+
+                    <option value="50">50</option>
+
+                    <option value="100">100</option>
 
                 </select>
+
+            </div>
+
+
+            <!-- ================= SEARCH BAR ================= -->
+
+            <div class="master-search">
+
+                <svg class="master-search-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="11"
+                            cy="11"
+                            r="8"/>
+
+                    <path d="m21 21-4.35-4.35"/>
+
+                </svg>
+
+                <input type="text"
+                       id="masterSearch"
+                       placeholder="Search records..."
+                       aria-label="Search master table"
+                       autocomplete="off"
+                       maxlength="100">
+
+                <!-- Clear Search Button -->
+
+                <button type="button"
+                        id="clearMasterSearch"
+                        class="master-search-clear"
+                        aria-label="Clear search"
+                        title="Clear search"
+                        hidden>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <path d="M18 6 6 18"/>
+
+                        <path d="m6 6 12 12"/>
+
+                    </svg>
+
+                </button>
 
             </div>
 
         </div>
 
 
-        <!-- ==================== TABLE CONTENT ==================== -->
+        <!-- ================= TABLE CONTENT ================= -->
 
         <div class="table-scroll">
 
             <table>
 
-                <!-- Dynamic Table Columns -->
-
                 <thead>
 
-                <tr id="tableHead"></tr>
+                    <tr id="tableHead"></tr>
 
                 </thead>
-
-
-                <!-- Dynamic Table Records -->
 
                 <tbody id="tableBody"></tbody>
 
@@ -168,21 +212,20 @@
         </div>
 
 
-        <!-- ==================== PAGINATION ==================== -->
+        <!-- ================= PAGINATION ================= -->
 
         <div class="table-footer">
 
-            <!-- Displayed Record Range -->
+            <span id="range"
+                  aria-live="polite">
 
-            <span id="range" aria-live="polite">
-                    Loading…
-                </span>
+                Loading…
 
-
-            <!-- Pagination Buttons -->
+            </span>
 
             <nav id="pagination"
                  aria-label="Table pagination">
+
             </nav>
 
         </div>
@@ -190,22 +233,18 @@
     </section>
 
 
-    <!-- ==================== TABLE INFORMATION ==================== -->
+    <!-- ================= TABLE INFORMATION ================= -->
 
     <div class="table-note">
 
-        <!-- Database Table Name -->
-
         <span id="tableName"></span>
-
-        <!-- Data Source Information -->
 
         <span id="sourceNote"></span>
 
     </div>
 
 
-    <!-- ==================== PAGE FOOTER ==================== -->
+    <!-- ================= PAGE FOOTER ================= -->
 
     <footer>
 
@@ -218,32 +257,30 @@
 </main>
 
 
-<!-- ==================== RECORD POPUP DIALOG ==================== -->
+<!-- ================= ADD / EDIT RECORD POPUP ================= -->
 
 <dialog id="recordDialog"
         aria-labelledby="dialogTitle">
-
-
-    <!-- Dialog Header -->
 
     <div class="dialog-header">
 
         <div>
 
-                <span class="kicker">
-                    MASTER RECORD
-                </span>
+            <span class="kicker">
+
+                MASTER RECORD
+
+            </span>
 
             <h2 id="dialogTitle">
+
                 Record
+
             </h2>
 
             <p id="dialogSubtitle"></p>
 
         </div>
-
-
-        <!-- Close Dialog Button -->
 
         <button type="button"
                 class="icon-button"
@@ -257,30 +294,27 @@
     </div>
 
 
-    <!-- ==================== RECORD FORM ==================== -->
+    <!-- ================= RECORD FORM ================= -->
 
     <form id="recordForm">
-
-        <!-- Form Validation Error -->
 
         <div id="formError"
              role="alert"
              hidden>
+
         </div>
 
-
-        <!-- Dynamically Generated Form Fields -->
+        <!-- Dynamically Generated Fields -->
 
         <div class="form-grid"
              id="formFields">
+
         </div>
 
 
-        <!-- ==================== DIALOG FOOTER ==================== -->
+        <!-- ================= DIALOG FOOTER ================= -->
 
         <div class="dialog-footer">
-
-            <!-- Cancel Button -->
 
             <button type="button"
                     class="secondary"
@@ -289,9 +323,6 @@
                 Cancel
 
             </button>
-
-
-            <!-- Save Record Button -->
 
             <button type="submit"
                     class="primary"
@@ -308,11 +339,12 @@
 </dialog>
 
 
-<!-- ==================== TOAST NOTIFICATION ==================== -->
+<!-- ================= TOAST NOTIFICATION ================= -->
 
 <div id="toast"
      role="status"
      hidden>
+
 </div>
 
 </body>

@@ -1,0 +1,503 @@
+
+/* ==========================================================
+   DIGITAL GOLD VAULT - VENDOR BRANCH DETAILS
+   ========================================================== */
+
+/* ================= PAGE LAYOUT ================= */
+
+.vendor-page {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 48px;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.vendor-page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.vendor-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #dce5da;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #205442;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.18s ease;
+}
+
+.vendor-back-link:hover {
+    background: #eaf0e9;
+}
+
+.vendor-back-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.vendor-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #738078;
+}
+
+
+/* ================= PAGE HEADING ================= */
+
+.vendor-page-heading {
+    margin-bottom: 26px;
+}
+
+.vendor-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #738078;
+}
+
+.vendor-page-heading h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+    color: #1c322b;
+    margin: 10px 0;
+}
+
+.vendor-page-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #738078;
+    margin: 0;
+}
+
+
+/* ================= GREEN VENDOR BANNER ================= */
+
+.vendor-profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    min-height: 150px;
+
+    padding: 30px;
+    margin: 0 0 28px;
+
+    background: linear-gradient(
+            110deg,
+            #153e32,
+            #285a43
+    );
+
+    border: 1px solid #153e32;
+    border-radius: 16px;
+
+    color: #ffffff;
+}
+
+.vendor-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+
+    background: #ffffff15;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+
+    color: #e7c47d;
+}
+
+.vendor-avatar svg {
+    width: 35px;
+    height: 35px;
+}
+
+.vendor-information {
+    min-width: 0;
+}
+
+.vendor-profile-label {
+    color: #d8c493;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.vendor-information h2 {
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+    color: #ffffff;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.vendor-information p {
+    font-size: 14px;
+    color: #d3e1d8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= BRANCH TABLE CARD ================= */
+
+.vendor-table-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e8df;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 24px rgba(24, 59, 42, 0.04);
+
+    overflow: hidden;
+}
+
+.vendor-table-heading {
+    padding: 23px 24px;
+}
+
+.vendor-table-heading h2 {
+    color: #1c322b;
+    font-size: 19px;
+    font-weight: 650;
+    margin: 0 0 7px;
+}
+
+.vendor-table-heading p {
+    color: #738078;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ================= TABLE LAYOUT ================= */
+
+.vendor-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.vendor-branch-table {
+    width: 100%;
+    min-width: 1000px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Column widths */
+
+.vendor-branch-table th:nth-child(1) {
+    width: 9%;
+}
+
+.vendor-branch-table th:nth-child(2) {
+    width: 24%;
+}
+
+.vendor-branch-table th:nth-child(3) {
+    width: 14%;
+}
+
+.vendor-branch-table th:nth-child(4) {
+    width: 15%;
+}
+
+.vendor-branch-table th:nth-child(5) {
+    width: 12%;
+}
+
+.vendor-branch-table th:nth-child(6) {
+    width: 11%;
+}
+
+.vendor-branch-table th:nth-child(7) {
+    width: 15%;
+}
+
+
+/* ================= TABLE HEADERS ================= */
+
+.vendor-branch-table thead th {
+    position: static;
+
+    background: #f3f5ef;
+    color: #637267;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+    text-align: left;
+
+    padding: 16px 18px;
+
+    border-top: 1px solid #e4e8df;
+    border-bottom: 1px solid #e4e8df;
+
+    white-space: nowrap;
+}
+
+
+/* ================= TABLE ROWS ================= */
+
+.vendor-branch-table tbody tr {
+    height: 58px;
+}
+
+.vendor-branch-table td {
+    padding: 16px 18px;
+
+    color: #42564b;
+    font-size: 13px;
+    line-height: 1.6;
+
+    max-width: none;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid #edf0e9;
+}
+
+.vendor-branch-table tbody tr:hover td {
+    background: #f9fbf7;
+}
+
+.vendor-branch-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ================= BRANCH DETAILS ================= */
+
+.vendor-branch-table .branch-id-cell {
+    color: #648071;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.vendor-branch-table .branch-street-cell {
+    color: #1c322b;
+    font-weight: 600;
+}
+
+.vendor-branch-table .branch-quantity-cell {
+    color: #a47b29;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.vendor-branch-table .vendor-empty {
+    text-align: center;
+    color: #738078;
+    font-size: 14px;
+    padding: 50px 20px;
+}
+
+
+/* ================= TABLE FOOTER ================= */
+
+.vendor-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 16px 24px;
+
+    border-top: 1px solid #e4e8df;
+
+    color: #738078;
+    font-size: 12px;
+}
+
+
+/* ================= PAGINATION ================= */
+
+.branch-pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.branch-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 34px;
+
+    padding: 0 10px;
+
+    background: #ffffff;
+    color: #205442;
+
+    border: 1px solid #dce4d9;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.branch-page-btn:hover:not(:disabled) {
+    background: #edf3ea;
+}
+
+.branch-page-btn.active {
+    background: #205442;
+    border-color: #205442;
+    color: #ffffff;
+}
+
+.branch-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* ================= ERROR MESSAGE ================= */
+
+.vendor-error {
+    margin-bottom: 20px;
+    padding: 15px 20px;
+
+    background: #fff3ef;
+    color: #a14335;
+
+    border: 1px solid #ecd1c8;
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+
+/* ================= PAGE FOOTER ================= */
+
+.vendor-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-top: 35px;
+    padding: 22px 0;
+
+    border-top: 1px solid #e4e8df;
+
+    color: #879087;
+    font-size: 12px;
+}
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .vendor-page {
+        padding: 30px 32px;
+    }
+
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 760px) {
+
+    .vendor-page {
+        padding: 24px 18px;
+    }
+
+    .vendor-page-nav {
+        margin-bottom: 25px;
+    }
+
+    .vendor-brand {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .vendor-page-heading h1 {
+        font-size: 29px;
+    }
+
+    .vendor-profile-banner {
+        min-height: 125px;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .vendor-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .vendor-avatar svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .vendor-information h2 {
+        font-size: 21px;
+    }
+
+    .vendor-information p {
+        font-size: 12px;
+    }
+
+    .vendor-table-heading {
+        padding: 18px;
+    }
+
+    .vendor-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .vendor-branch-table td,
+    .vendor-branch-table th {
+        padding: 14px 16px;
+    }
+
+}

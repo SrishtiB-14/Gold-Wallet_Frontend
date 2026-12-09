@@ -1,0 +1,451 @@
+
+/* Page layout */
+
+.payment-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 48px 0;
+}
+
+/* Navigation */
+
+.payment-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.payment-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #718177;
+}
+
+/* Heading */
+
+.payment-page-heading {
+    margin-bottom: 26px;
+}
+
+.payment-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #718177;
+}
+
+.payment-page-heading h1 {
+    font-size: 38px;
+    letter-spacing: -1.4px;
+    color: #1c322b;
+    margin: 10px 0;
+}
+
+.payment-page-heading p {
+    font-size: 14px;
+    color: #738078;
+    margin: 0;
+}
+
+/* User profile */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: linear-gradient(
+        110deg,
+        #153e32,
+        #285a43
+    );
+    color: white;
+}
+
+.user-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff15;
+    border: 1px solid #ffffff25;
+    display: grid;
+    place-items: center;
+    color: #e7c47d;
+}
+
+.user-avatar svg {
+    width: 35px;
+    height: 35px;
+}
+
+.user-information {
+    min-width: 0;
+}
+
+.profile-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #d8c493;
+    letter-spacing: 1.5px;
+}
+
+.user-information h2 {
+    font-size: 27px;
+    letter-spacing: -0.6px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.user-information p {
+    color: #d3e1d8;
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Payment table container */
+
+.payment-table-card {
+    background: #ffffff;
+    border: 1px solid #e4e8df;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 24px #183b2a06;
+}
+
+.payment-table-heading {
+    padding: 22px 24px;
+}
+
+.payment-table-heading h2 {
+    font-size: 19px;
+    font-weight: 650;
+    color: #1c322b;
+    margin: 0;
+}
+
+.payment-table-wrapper {
+    width: 100%;
+    overflow: auto;
+}
+
+.history-table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+.history-table th {
+    background: #f3f5ef;
+    color: #637267;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 17px 24px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 18px 24px;
+    color: #42564b;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0e9;
+    white-space: nowrap;
+}
+
+.history-table tr:hover td {
+    background: #f9fbf7;
+}
+
+.history-table tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table .payment-amount {
+    color: #205442;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Payment status */
+
+.history-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.history-success {
+    color: #247346;
+    background: #e4f3e8;
+    border: 1px solid #cce7d3;
+}
+
+.history-failed {
+    color: #ad3e38;
+    background: #fce9e7;
+    border: 1px solid #f0d2cf;
+}
+
+.history-neutral {
+    color: #886a2f;
+    background: #f7efdb;
+    border: 1px solid #e9ddc0;
+}
+
+/* Pagination */
+
+.payment-table-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e8df;
+}
+
+.payment-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.history-page-btn {
+    min-width: 34px;
+    height: 34px;
+    border: 1px solid #dce4d9;
+    border-radius: 7px;
+    background: white;
+    color: #205442;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.history-page-btn:hover {
+    background: #edf3ea;
+}
+
+.history-page-btn.active {
+    background: #205442;
+    border-color: #205442;
+    color: white;
+}
+
+.history-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Empty records */
+
+.history-table .payment-empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: #738078;
+    white-space: normal;
+}
+
+/* Error */
+
+.payment-error {
+    margin: 0 24px 18px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #fff3ef;
+    border: 1px solid #ecd1c8;
+    color: #8d3d33;
+    font-size: 13px;
+}
+
+/* Footer */
+
+.payment-page-footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid #e4e8df;
+    display: flex;
+    justify-content: space-between;
+    color: #879087;
+    font-size: 11px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 760px) {
+
+    .payment-page {
+        padding: 24px 18px 0;
+    }
+
+    .payment-brand {
+        font-size: 9px;
+    }
+
+    .payment-page-heading h1 {
+        font-size: 29px;
+    }
+
+    .user-profile {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .user-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .user-avatar svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .user-information h2 {
+        font-size: 21px;
+    }
+
+    .history-table td,
+    .history-table th {
+        padding: 14px 17px;
+    }
+
+}
+
+/* ==========================================================
+   ARAVINTH - PAYMENT DATE AND TIME
+   ========================================================== */
+
+.payment-page:not(.branch-history) .history-table {
+    width: 100%;
+    min-width: 950px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Serial number */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(1) {
+    width: 7%;
+}
+
+/* Amount */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(2) {
+    width: 15%;
+}
+
+/* Payment status */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(3) {
+    width: 15%;
+}
+
+/* Payment type */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(4) {
+    width: 22%;
+}
+
+/* Payment method */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(5) {
+    width: 19%;
+}
+
+/* Date and time */
+
+.payment-page:not(.branch-history)
+.history-table th:nth-child(6) {
+    width: 22%;
+}
+
+/* Consistent table spacing */
+
+.payment-page:not(.branch-history)
+.history-table th,
+.payment-page:not(.branch-history)
+.history-table td {
+
+    padding: 14px 20px;
+
+    text-align: left;
+
+    vertical-align: middle;
+
+}
+
+/* Date and time column */
+
+.history-table .payment-datetime-cell {
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* Payment date */
+
+.payment-date {
+
+    color: #1c322b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+/* Payment time */
+
+.payment-time {
+
+    color: #738078;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    margin-top: 4px;
+
+}
+
+/* Table row height */
+
+.payment-page:not(.branch-history)
+.history-table tbody tr {
+
+    height: 64px;
+
+}
+
+/* Responsive table */
+
+.payment-page:not(.branch-history)
+.payment-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="vault-api-base"
+          th:content="${backendBaseUrl}"
+          content="http://localhost:8081">
+
+    <title>Vendor Branch Details | Digital Gold Vault</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/vault.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/vendor-details.css}">
+
+    <script defer
+            th:src="@{/js/vendor-details.js}">
+    </script>
+
+</head>
+
+<body th:attr="data-vendor-id=${vendorId}">
+
+<main class="vendor-page">
+
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+
+    <header class="vendor-page-nav">
+
+        <a class="vendor-back-link"
+           th:href="@{/modules/sonali}">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="m12 19-7-7 7-7"/>
+                <path d="M5 12h14"/>
+
+            </svg>
+
+            Back to vendors
+
+        </a>
+
+        <span class="vendor-brand">
+
+            DIGITAL GOLD VAULT
+
+        </span>
+
+    </header>
+
+
+    <!-- ==========================================
+         PAGE HEADING
+         ========================================== -->
+
+    <section class="vendor-page-heading">
+
+        <span class="vendor-kicker">
+
+            VENDOR MANAGEMENT
+
+        </span>
+
+        <h1>Vendor Branch Details</h1>
+
+        <p>
+            View vendor information and all branches
+            associated with the selected vendor.
+        </p>
+
+    </section>
+
+
+    <!-- ==========================================
+         ERROR MESSAGE
+         ========================================== -->
+
+    <div id="vendorError"
+         class="vendor-error"
+         role="alert"
+         hidden>
+    </div>
+
+
+    <!-- ==========================================
+         VENDOR PROFILE BANNER
+         ========================================== -->
+
+    <section class="vendor-profile-banner">
+
+        <div class="vendor-avatar">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M3 9l2-5h14l2 5"/>
+
+                <path d="M3 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M9 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M15 9v3a3 3 0 0 0 6 0V9"/>
+
+                <path d="M5 15v6h14v-6"/>
+
+                <path d="M10 21v-5h4v5"/>
+
+            </svg>
+
+        </div>
+
+        <div class="vendor-information">
+
+            <span class="vendor-profile-label">
+
+                VENDOR DETAILS
+
+            </span>
+
+            <!-- Vendor Name -->
+
+            <h2 id="vendorName">
+
+                Loading...
+
+            </h2>
+
+            <!-- Styled Vendor Email -->
+
+            <p id="vendorEmail">
+
+                Loading email...
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         VENDOR INFORMATION CARD
+         ========================================== -->
+
+    <section class="vendor-details-card">
+
+        <div class="vendor-details-heading">
+
+            <h2>Vendor Information</h2>
+
+            <p>
+                Description and official website of the vendor.
+            </p>
+
+        </div>
+
+
+        <div class="vendor-details-content">
+
+
+            <!-- ==================================
+                 DESCRIPTION CARD
+                 ================================== -->
+
+            <div class="vendor-detail-item">
+
+                <span class="vendor-detail-label">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16
+                                 a2 2 0 0 0 2 2h12
+                                 a2 2 0 0 0 2-2V8z"/>
+
+                        <path d="M14 2v6h6"/>
+
+                        <path d="M8 13h8"/>
+
+                        <path d="M8 17h8"/>
+
+                    </svg>
+
+                    Description
+
+                </span>
+
+                <p id="vendorDescription"
+                   class="vendor-description">
+
+                    Loading description...
+
+                </p>
+
+            </div>
+
+
+            <!-- ==================================
+                 WEBSITE URL CARD
+                 ================================== -->
+
+            <div class="vendor-detail-item">
+
+                <span class="vendor-detail-label">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="10"/>
+
+                        <path d="M2 12h20"/>
+
+                        <ellipse cx="12"
+                                 cy="12"
+                                 rx="4"
+                                 ry="10"/>
+
+                    </svg>
+
+                    Website URL
+
+                </span>
+
+                <a id="vendorWebsite"
+                   class="vendor-website"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Loading website...
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         VENDOR BRANCH TABLE
+         ========================================== -->
+
+    <section class="vendor-table-card">
+
+
+        <!-- Table Heading -->
+
+        <div class="vendor-table-heading">
+
+            <h2>Vendor Branches</h2>
+
+            <p>
+                Address details and available gold quantity
+                for each branch.
+            </p>
+
+        </div>
+
+
+        <!-- Table Container -->
+
+        <div class="vendor-table-wrapper">
+
+            <table class="vendor-branch-table">
+
+                <thead>
+
+                <tr>
+
+                    <th>Branch ID</th>
+
+                    <th>Street</th>
+
+                    <th>City</th>
+
+                    <th>State</th>
+
+                    <th>Postal Code</th>
+
+                    <th>Country</th>
+
+                    <th>Gold Quantity</th>
+
+                </tr>
+
+                </thead>
+
+
+                <!-- Dynamic Branch Records -->
+
+                <tbody id="branchTableBody">
+
+                <tr>
+
+                    <td colspan="7"
+                        class="vendor-empty">
+
+                        Loading vendor branches...
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ======================================
+             TABLE PAGINATION
+             ====================================== -->
+
+        <div class="vendor-table-footer">
+
+            <span id="branchRange">
+
+                Loading records...
+
+            </span>
+
+            <nav id="branchPagination"
+                 class="branch-pagination"
+                 aria-label="Branch pagination">
+
+            </nav>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         PAGE FOOTER
+         ========================================== -->
+
+    <footer class="vendor-page-footer">
+
+        <span>Digital Gold Vault</span>
+
+        <span>Vendor Management</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

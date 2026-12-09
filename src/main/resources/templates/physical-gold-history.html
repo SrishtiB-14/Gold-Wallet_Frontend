@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="vault-api-base"
+          th:content="${backendBaseUrl}"
+          content="http://localhost:8081">
+
+    <title>Physical Gold Transactions | Digital Gold Vault</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/vault.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/physical-gold-history.css}">
+
+    <script defer
+            th:src="@{/js/physical-gold-history.js}">
+    </script>
+
+</head>
+
+<body th:attr="data-user-id=${userId}">
+
+<main class="physical-page">
+
+    <!-- Navigation -->
+
+    <header class="physical-nav">
+
+        <a class="physical-back"
+           th:href="@{/modules/kavya}">
+
+            ← Back to users
+
+        </a>
+
+        <span class="physical-kicker">
+            DIGITAL GOLD VAULT
+        </span>
+
+    </header>
+
+    <!-- Page heading -->
+
+    <section class="physical-heading">
+
+        <span class="physical-kicker">
+            PHYSICAL GOLD MANAGEMENT
+        </span>
+
+        <h1>Physical Gold Transactions</h1>
+
+        <p>
+            View physical gold transactions made
+            by the selected user.
+        </p>
+
+    </section>
+
+    <!-- Error message -->
+
+    <div id="physicalError"
+         class="physical-error"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- Green user profile banner -->
+
+    <section class="physical-banner">
+
+        <div class="physical-avatar">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="8" r="4"/>
+
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+            </svg>
+
+        </div>
+
+        <div class="physical-identity">
+
+            <span class="physical-kicker">
+                USER DETAILS
+            </span>
+
+            <h2 id="physicalName">Loading...</h2>
+
+            <p id="physicalEmail">Loading...</p>
+
+        </div>
+
+    </section>
+
+    <!-- Physical gold transactions table -->
+
+    <section class="physical-card">
+
+        <h2>Physical Gold Transactions</h2>
+
+        <div class="physical-table-wrap">
+
+            <table class="physical-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Transaction ID</th>
+
+                        <th>Vendor Branch</th>
+
+                        <th>Gold Quantity</th>
+
+                        <th>Delivery Address</th>
+
+                        <th>Date &amp; Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="physicalRows">
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="physical-empty">
+
+                            Loading transactions...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination -->
+
+        <nav id="physicalPagination"
+             class="physical-pagination"
+             aria-label="Transaction pagination"
+             hidden>
+        </nav>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="physical-footer">
+
+        <span>Digital Gold Vault</span>
+
+        <span>Physical Gold Management</span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

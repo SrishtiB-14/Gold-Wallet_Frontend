@@ -1,0 +1,490 @@
+
+/* ==========================================================
+   DIGITAL GOLD VAULT - PHYSICAL GOLD TRANSACTIONS
+   ========================================================== */
+
+/* ================= PAGE LAYOUT ================= */
+
+.physical-page {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 48px;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.physical-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.physical-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 15px;
+
+    border: 1px solid #dce5da;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #205442;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.18s ease;
+}
+
+.physical-back:hover {
+    background: #eaf0e9;
+}
+
+
+/* ================= PAGE HEADING ================= */
+
+.physical-kicker {
+    color: #738078;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.physical-heading {
+    margin-bottom: 26px;
+}
+
+.physical-heading h1 {
+    margin: 10px 0;
+
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+
+    color: #1c322b;
+}
+
+.physical-heading p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #738078;
+}
+
+
+/* ================= GREEN PROFILE BANNER ================= */
+
+.physical-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    min-height: 150px;
+
+    padding: 30px;
+    margin-bottom: 28px;
+
+    background: linear-gradient(
+        110deg,
+        #153e32,
+        #285a43
+    );
+
+    border: 1px solid #153e32;
+    border-radius: 16px;
+
+    color: #ffffff;
+}
+
+
+/* ================= USER AVATAR ================= */
+
+.physical-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+
+    background: #ffffff15;
+
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+
+    color: #e7c47d;
+}
+
+.physical-avatar svg {
+    width: 35px;
+    height: 35px;
+}
+
+
+/* ================= USER INFORMATION ================= */
+
+.physical-identity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.physical-banner .physical-kicker {
+    color: #d8c493;
+}
+
+.physical-identity h2 {
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+
+    margin: 7px 0;
+
+    color: #ffffff;
+}
+
+.physical-identity p {
+    color: #d3e1d8;
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ================= TRANSACTION TABLE CARD ================= */
+
+.physical-card {
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e8df;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 24px rgba(24, 59, 42, 0.04);
+
+    overflow: hidden;
+}
+
+.physical-card > h2 {
+    padding: 22px 24px;
+
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 650;
+
+    color: #1c322b;
+}
+
+
+/* ================= TABLE LAYOUT ================= */
+
+.physical-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.physical-table {
+    width: 100%;
+    min-width: 950px;
+
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+
+/* ================= COLUMN WIDTHS ================= */
+
+/* Transaction ID */
+
+.physical-table th:nth-child(1) {
+    width: 12%;
+}
+
+/* Vendor branch */
+
+.physical-table th:nth-child(2) {
+    width: 24%;
+}
+
+/* Gold quantity */
+
+.physical-table th:nth-child(3) {
+    width: 14%;
+}
+
+/* Delivery address */
+
+.physical-table th:nth-child(4) {
+    width: 30%;
+}
+
+/* Date and time */
+
+.physical-table th:nth-child(5) {
+    width: 20%;
+}
+
+
+/* ================= TABLE HEADERS ================= */
+
+.physical-table th {
+    position: static;
+
+    background: #f3f5ef;
+
+    color: #637267;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    border-top: 1px solid #e4e8df;
+    border-bottom: 1px solid #e4e8df;
+}
+
+.physical-table th,
+.physical-table td {
+    padding: 16px 18px;
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+
+/* ================= TABLE ROWS ================= */
+
+.physical-table td {
+    height: 64px;
+
+    color: #42564b;
+    font-size: 13px;
+
+    max-width: none;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+
+    border-bottom: 1px solid #edf0e9;
+}
+
+.physical-table tbody tr:hover td {
+    background: #f9fbf7;
+}
+
+.physical-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ================= VENDOR BRANCH ================= */
+
+.physical-table .physical-branch {
+    color: #1c322b;
+    font-weight: 600;
+}
+
+
+/* ================= GOLD QUANTITY ================= */
+
+.physical-table .physical-quantity {
+    color: #a47b29;
+    font-weight: 650;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ================= DATE AND TIME ================= */
+
+.physical-datetime strong,
+.physical-datetime span {
+    display: block;
+}
+
+.physical-datetime strong {
+    color: #1c322b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.physical-datetime span {
+    color: #738078;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.physical-table td.physical-empty {
+    padding: 44px 20px;
+
+    text-align: center;
+
+    color: #738078;
+}
+
+
+/* ================= PAGINATION ================= */
+
+.physical-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 16px 24px;
+
+    border-top: 1px solid #e4e8df;
+}
+
+.physical-pagination .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 34px;
+
+    background: #ffffff;
+    color: #205442;
+
+    border: 1px solid #dce4d9;
+    border-radius: 7px;
+
+    padding: 0 10px;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.physical-pagination .page-btn[aria-current="page"] {
+    background: #205442;
+    border-color: #205442;
+    color: #ffffff;
+}
+
+.physical-pagination .page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* ================= ERROR MESSAGE ================= */
+
+.physical-error {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+
+    color: #a14335;
+    background: #fff3ef;
+
+    border: 1px solid #ecd1c8;
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.physical-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 35px;
+    padding: 22px 0;
+
+    border-top: 1px solid #e4e8df;
+
+    color: #879087;
+    font-size: 12px;
+}
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+    .physical-page {
+        padding: 30px 32px;
+    }
+
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 760px) {
+
+    .physical-page {
+        padding: 24px 18px;
+    }
+
+    .physical-nav {
+        margin-bottom: 25px;
+    }
+
+    .physical-heading h1 {
+        font-size: 29px;
+    }
+
+    .physical-banner {
+        min-height: 125px;
+
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .physical-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .physical-avatar svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .physical-identity h2 {
+        font-size: 21px;
+    }
+
+    .physical-identity p {
+        font-size: 12px;
+    }
+
+    .physical-card > h2 {
+        padding: 18px;
+    }
+
+    .physical-pagination {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+    }
+
+}
